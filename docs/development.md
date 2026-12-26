@@ -56,6 +56,7 @@ landing/             продающая страница и SEO-файлы
 4. Соберите пакет командой `npm run tauri:build`.
 5. Отправьте изменения в репозиторий `https://github.com/nendic/docker-remoute`.
 6. После push откройте вкладку Actions и скачайте артефакты deb-пакета и установщика Windows из успешного запуска.
+7. Чтобы опубликовать пакеты для лендинга, создайте тег `v*` после согласования версии. Workflow релиза приложит `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`.
 
 Версия приложения задаётся одновременно в `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` и `src-tauri/Cargo.lock`.
 

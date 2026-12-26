@@ -16,3 +16,7 @@ Docker Remote подключается системным клиентом OpenS
 - На сервере нужны Docker и SSH-доступ
 - Пароли хранятся на компьютере пользователя и не попадают в экспорт настроек
 - Удаление контейнеров и опасные команды требуют подтверждения
+- Скачивание: лендинг определяет систему и предлагает файл последнего релиза GitHub; другую систему можно выбрать на странице
+- Ubuntu: https://github.com/nendic/docker-remoute/releases/latest/download/docker-remote-linux-amd64.deb
+- Windows: https://github.com/nendic/docker-remoute/releases/latest/download/docker-remote-windows-x64.exe
+- Пока релиза нет, страница ведёт на https://github.com/nendic/docker-remoute/releases/latest

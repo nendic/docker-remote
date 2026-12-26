@@ -6,7 +6,7 @@ Desktop app for Ubuntu and Windows. It manages Docker containers on remote serve
 
 Репозиторий: [github.com/nendic/docker-remoute](https://github.com/nendic/docker-remoute)
 
-Текущая версия: **0.1.20**.
+Текущая версия: **0.1.21**.
 
 ## Лендинг
 
@@ -20,7 +20,7 @@ npm run landing
 
 Откройте `http://127.0.0.1:4173/`. Английская версия: `http://127.0.0.1:4173/en/`.
 
-На GitHub можно открыть исходники страницы, например [`landing/index.html`](landing/index.html). Отдельный публичный адрес сайта и кнопка скачивания пакета не публиковались. Подробности — в [docs/landing.md](docs/landing.md).
+На GitHub можно открыть исходники страницы, например [`landing/index.html`](landing/index.html). Отдельный публичный адрес сайта ещё не публиковался. Лендинг определяет систему посетителя и предлагает пакет из последнего релиза GitHub. Подробности — в [docs/landing.md](docs/landing.md).
 
 ## Возможности
 
@@ -81,6 +81,19 @@ npm run tauri dev
 
 Откроется окно Docker Remote. Вкладка браузера `http://localhost:1420` без оболочки Tauri к серверам не подключается.
 
+## Скачать
+
+Лендинг смотрит систему браузера: для Linux предлагает пакет Ubuntu, для Windows — установщик. Другую систему можно выбрать на странице.
+
+После публикации релиза по тегу `v*` файлы доступны по постоянным ссылкам последнего релиза:
+
+- Ubuntu: [docker-remote-linux-amd64.deb](https://github.com/nendic/docker-remoute/releases/latest/download/docker-remote-linux-amd64.deb)
+- Windows: [docker-remote-windows-x64.exe](https://github.com/nendic/docker-remoute/releases/latest/download/docker-remote-windows-x64.exe)
+
+Страница последнего релиза: [github.com/nendic/docker-remoute/releases/latest](https://github.com/nendic/docker-remoute/releases/latest)
+
+Пока релиза нет, лендинг не выдаёт отсутствующий файл за готовый пакет и ведёт на страницу релизов и на [Actions](https://github.com/nendic/docker-remoute/actions).
+
 ## Сборка
 
 deb-пакет для Ubuntu:
@@ -103,7 +116,9 @@ GitHub Actions собирает проект после push в `main`, в pull 
 - `docker-remote-linux-deb` — deb-пакет для Ubuntu
 - `docker-remote-windows-nsis` — установщик Windows
 
-Артефакты доступны, пока GitHub хранит этот запуск. Автоматический релиз не публикуется. Условия распространения согласуйте до выдачи сборки.
+Артефакты доступны, пока GitHub хранит этот запуск.
+
+Релиз публикуется отдельно: создайте тег вида `v0.1.21` и отправьте его в репозиторий. Workflow релиза соберёт пакеты и приложит к релизу файлы с постоянными именами `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`. Условия распространения согласуйте до выдачи сборки.
 
 ## Как начать работу
 

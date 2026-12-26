@@ -1,0 +1,147 @@
+# Публикация релиза по тегу версии. Имена файлов постоянные, чтобы лендинг
+# мог ссылаться на /releases/latest/download/<имя>.
+name: Релиз
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  linux:
+    name: Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Клонировать репозиторий
+        uses: actions/checkout@v4
+
+      - name: Установить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Установить Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Кэшировать Cargo
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Установить зависимости Tauri
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            pkg-config \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libxdo-dev \
+            libssl-dev \
+            patchelf
+
+      - name: Установить npm-зависимости
+        run: npm ci
+
+      - name: Собрать deb-пакет
+        run: npx tauri build --bundles deb
+
+      - name: Подготовить файл с постоянным именем
+        run: |
+          mkdir -p release-assets
+          deb_file="$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' | head -n 1)"
+          test -n "$deb_file"
+          cp "$deb_file" release-assets/docker-remote-linux-amd64.deb
+
+      - name: Загрузить deb-пакет
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-remote-linux-amd64
+          path: release-assets/docker-remote-linux-amd64.deb
+          if-no-files-found: error
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Клонировать репозиторий
+        uses: actions/checkout@v4
+
+      - name: Установить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Установить Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Кэшировать Cargo
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Установить npm-зависимости
+        run: npm ci
+
+      - name: Собрать установщик NSIS
+        run: npx tauri build --bundles nsis
+        shell: bash
+
+      - name: Подготовить файл с постоянным именем
+        shell: bash
+        run: |
+          mkdir -p release-assets
+          exe_file="$(find src-tauri/target/release/bundle/nsis -maxdepth 1 -name '*.exe' | head -n 1)"
+          test -n "$exe_file"
+          cp "$exe_file" release-assets/docker-remote-windows-x64.exe
+
+      - name: Загрузить установщик Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-remote-windows-x64
+          path: release-assets/docker-remote-windows-x64.exe
+          if-no-files-found: error
+
+  publish:
+    name: Опубликовать релиз
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Скачать пакет Linux
+        uses: actions/download-artifact@v4
+        with:
+          name: docker-remote-linux-amd64
+          path: release-assets
+
+      - name: Скачать установщик Windows
+        uses: actions/download-artifact@v4
+        with:
+          name: docker-remote-windows-x64
+          path: release-assets
+
+      - name: Создать релиз GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-assets/docker-remote-linux-amd64.deb
+            release-assets/docker-remote-windows-x64.exe
+          fail_on_unmatched_files: true
+          generate_release_notes: true

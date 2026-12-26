@@ -63,7 +63,7 @@
             "url": "https://docker-remote.beltelecom.by/",
             "image": "https://docker-remote.beltelecom.by/assets/og-ru.png",
             "inLanguage": "ru",
-            "softwareVersion": "0.1.20",
+            "softwareVersion": "0.1.21",
             "publisher": { "@id": "https://docker-remote.beltelecom.by/#organization" }
           },
           {
@@ -133,7 +133,7 @@
           <h1>Docker на сервере. В одном окне.</h1>
           <p class="lead">Docker Remote подключается к удалённой машине по SSH и показывает контейнеры, логи, терминал, Compose и нагрузку. На сервер не нужно ставить агент и открывать отдельную веб-панель.</p>
           <div class="hero-actions">
-            <a class="button" href="#get">Получить программу</a>
+            <a class="button" href="#get" data-download-hero>Получить программу</a>
             <a class="button-secondary" href="#features">Смотреть возможности</a>
           </div>
         </div>
@@ -268,8 +268,29 @@
       </section>
 
       <section class="wrap section" id="get">
-        <h2>Как получить программу</h2>
-        <p class="lead">Публичной кнопки скачивания на этой странице нет. Сборку выдают после согласования условий распространения: для Ubuntu — пакет deb, для Windows — установщик.</p>
+        <h2>Скачать программу</h2>
+        <p class="lead">Страница определяет систему в браузере и предлагает подходящий файл из последнего релиза GitHub. Другую систему можно выбрать вручную.</p>
+        <div class="download-panel" data-download-panel>
+          <p class="download-detect" data-download-detect>Для Ubuntu предлагается пакет deb, для Windows — установщик. Если система не определилась, выберите её кнопками ниже.</p>
+          <p class="download-version" data-download-version>Проверяем последнюю версию на GitHub…</p>
+          <div class="download-os" role="group" aria-label="Система для скачивания">
+            <button type="button" data-os-choice="linux" aria-pressed="false">Ubuntu / Linux</button>
+            <button type="button" data-os-choice="windows" aria-pressed="false">Windows</button>
+          </div>
+          <div class="hero-actions download-actions">
+            <a class="button" data-download-primary href="https://github.com/nendic/docker-remoute/releases/latest">Открыть последний релиз</a>
+            <a class="button-secondary" data-download-other href="https://github.com/nendic/docker-remoute/releases/latest" hidden>Выбрать другую систему</a>
+          </div>
+          <p class="download-note" data-download-note>Пока нет опубликованного релиза, кнопки ведут на страницу релизов, а не на отсутствующий файл.</p>
+          <p class="download-links">
+            <a href="https://github.com/nendic/docker-remoute/releases/latest">Последний релиз</a>
+            ·
+            <a href="https://github.com/nendic/docker-remoute/actions">Сборки в Actions</a>
+          </p>
+          <noscript>
+            <p>Без JavaScript откройте последний релиз и выберите файл для Ubuntu или Windows.</p>
+          </noscript>
+        </div>
         <div class="install-grid">
           <article class="install-card">
             <h3>Компьютер</h3>
@@ -281,7 +302,7 @@
           </article>
           <article class="install-card">
             <h3>Пакет</h3>
-            <p>Для Ubuntu собирается deb, для Windows — установщик. Перед выдачей пакета согласуйте условия распространения: проект внутренний, открытая лицензия не публиковалась.</p>
+            <p>После публикации релиза Ubuntu получает файл docker-remote-linux-amd64.deb, Windows — docker-remote-windows-x64.exe. Проект внутренний, открытая лицензия не публиковалась.</p>
           </article>
         </div>
       </section>
@@ -312,7 +333,7 @@
         <h2>Соберите рабочее место вокруг SSH, а не вокруг десятка терминалов</h2>
         <p class="lead">Добавьте сервер, откройте контейнер и смотрите логи рядом с нагрузкой.</p>
         <div class="hero-actions">
-          <a class="button" href="#get">Получить программу</a>
+          <a class="button" href="#get" data-download-hero>Получить программу</a>
           <a class="button-secondary" href="/privacy.html">Как хранятся данные</a>
         </div>
       </section>

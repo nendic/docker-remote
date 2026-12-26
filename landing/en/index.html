@@ -63,7 +63,7 @@
             "url": "https://docker-remote.beltelecom.by/en/",
             "image": "https://docker-remote.beltelecom.by/assets/og-en.png",
             "inLanguage": "en",
-            "softwareVersion": "0.1.20",
+            "softwareVersion": "0.1.21",
             "publisher": { "@id": "https://docker-remote.beltelecom.by/#organization" }
           },
           {
@@ -133,7 +133,7 @@
           <h1>Remote Docker. One window.</h1>
           <p class="lead">Docker Remote connects to a remote machine over SSH and shows containers, logs, a terminal, Compose, and load. The server does not need an agent or a separate web panel.</p>
           <div class="hero-actions">
-            <a class="button" href="#get">Get the app</a>
+            <a class="button" href="#get" data-download-hero>Get the app</a>
             <a class="button-secondary" href="#features">See features</a>
           </div>
         </div>
@@ -268,8 +268,29 @@
       </section>
 
       <section class="wrap section" id="get">
-        <h2>How to get the app</h2>
-        <p class="lead">This page has no public download button. A build is handed out after distribution terms are agreed: a deb package for Ubuntu, or an installer for Windows.</p>
+        <h2>Download the app</h2>
+        <p class="lead">The page detects the browser system and offers the matching file from the latest GitHub release. You can still choose the other system.</p>
+        <div class="download-panel" data-download-panel>
+          <p class="download-detect" data-download-detect>Ubuntu gets a deb package, Windows gets an installer. If the system is unclear, choose it with the buttons below.</p>
+          <p class="download-version" data-download-version>Checking the latest GitHub version…</p>
+          <div class="download-os" role="group" aria-label="Download system">
+            <button type="button" data-os-choice="linux" aria-pressed="false">Ubuntu / Linux</button>
+            <button type="button" data-os-choice="windows" aria-pressed="false">Windows</button>
+          </div>
+          <div class="hero-actions download-actions">
+            <a class="button" data-download-primary href="https://github.com/nendic/docker-remoute/releases/latest">Open the latest release</a>
+            <a class="button-secondary" data-download-other href="https://github.com/nendic/docker-remoute/releases/latest" hidden>Choose the other system</a>
+          </div>
+          <p class="download-note" data-download-note>Until a release is published, the buttons open the releases page instead of a missing file.</p>
+          <p class="download-links">
+            <a href="https://github.com/nendic/docker-remoute/releases/latest">Latest release</a>
+            ·
+            <a href="https://github.com/nendic/docker-remoute/actions">Actions builds</a>
+          </p>
+          <noscript>
+            <p>Without JavaScript, open the latest release and pick the Ubuntu or Windows file.</p>
+          </noscript>
+        </div>
         <div class="install-grid">
           <article class="install-card">
             <h3>Computer</h3>
@@ -281,7 +302,7 @@
           </article>
           <article class="install-card">
             <h3>Package</h3>
-            <p>Ubuntu gets a deb package, Windows gets an installer. Agree distribution terms before handing out a build. The project is internal; no public license was published.</p>
+            <p>After a release is published, Ubuntu gets docker-remote-linux-amd64.deb and Windows gets docker-remote-windows-x64.exe. The project is internal; no public license was published.</p>
           </article>
         </div>
       </section>
@@ -312,7 +333,7 @@
         <h2>Build the workstation around SSH, not around a pile of terminals</h2>
         <p class="lead">Add a server, open a container, and read logs next to load.</p>
         <div class="hero-actions">
-          <a class="button" href="#get">Get the app</a>
+          <a class="button" href="#get" data-download-hero>Get the app</a>
           <a class="button-secondary" href="/en/privacy.html">How data is stored</a>
         </div>
       </section>
