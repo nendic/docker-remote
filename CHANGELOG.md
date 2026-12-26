@@ -1,199 +1,199 @@
-# История изменений
+# Changelog
 
-Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
-Версии следуют [семантическому версионированию](https://semver.org/lang/ru/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [0.1.23] - 2026-12-26
 
-### Изменено
+### Changed
 
-- GitHub Actions использует версии действий на Node.js 24: checkout, setup-node, upload-artifact, download-artifact и публикация релиза
+- GitHub Actions uses Node.js 24 action runtimes: checkout, setup-node, upload-artifact, download-artifact, and release publishing
 
 ## [0.1.22] - 2026-12-26
 
-### Изменено
+### Changed
 
-- Репозиторий называется `docker-remote`
-- Лендинг открывается на GitHub Pages по адресу `https://nendic.github.io/docker-remote/landing/`
-- Ссылки внутри страниц относительные и больше не ведут на несуществующий домен
+- The repository is named `docker-remote`
+- The landing page opens on GitHub Pages at `https://nendic.github.io/docker-remote/landing/`
+- Links inside the pages are relative and no longer point to a nonexistent domain
 
 ## [0.1.21] - 2026-12-26
 
-### Добавлено
+### Added
 
-- Лендинг определяет систему посетителя и предлагает пакет Ubuntu или установщик Windows
-- Систему можно сменить на странице, ссылки ведут на файлы последнего релиза GitHub
-- Workflow релиза по тегу `v*` публикует deb и установщик с постоянными именами
+- The landing page detects the visitor’s system and offers the Ubuntu package or the Windows installer
+- You can change the system on the page; links point to files from the latest GitHub release
+- The release workflow for a `v*` tag publishes the deb package and installer with persistent names
 
-### Изменено
+### Changed
 
-- Если релиза ещё нет, лендинг открывает страницу релизов и не выдаёт отсутствующий файл за готовый пакет
-- Страницы конфиденциальности описывают запрос лендинга к GitHub за номером версии
+- If no release exists yet, the landing page opens the releases page and does not present a missing file as a ready package
+- Privacy pages describe the landing page request to GitHub for the version number
 
 ## [0.1.20] - 2026-12-26
 
-### Добавлено
+### Added
 
-- GitHub Actions проверяет типы, запускает тесты и собирает deb-пакет и установщик Windows
-- Готовые пакеты можно скачать из артефактов запуска на вкладке Actions
+- GitHub Actions checks types, runs tests, and builds the deb package and Windows installer
+- Finished packages can be downloaded from the run artifacts on the Actions tab
 
 ## [0.1.19] - 2026-12-26
 
-### Изменено
+### Changed
 
-- README подготовлен к публикации на GitHub: краткое английское описание, ссылки на документацию и лендинг
-- В документации указано, как открыть лендинг локально и что публичного адреса сайта пока нет
+- README is prepared for GitHub publication: a short English description, links to the documentation, and the landing page
+- The documentation explains how to open the landing page locally and that a public site address is not available yet
 
 ## [0.1.18] - 2026-12-26
 
-### Исправлено
+### Fixed
 
-- На продающей странице полоса призыва снова стоит по центру, как остальные блоки
-- Длинный заголовок страницы конфиденциальности больше не вылезает за край на узком экране
-- На русской и английской главной описаны тема, язык интерфейса и сводка по серверам
-- Текст про sudo уточняет, что Docker через sudo должен работать без пароля
-- Раздел получения программы честно говорит, что публичной кнопки скачивания нет
-- В разметке JSON-LD указана текущая версия программы
+- On the product page, the call-to-action bar is centered again, like the other blocks
+- The long privacy page heading no longer overflows on a narrow screen
+- The Russian and English home pages describe the theme, interface language, and server summary
+- The sudo text clarifies that Docker through sudo must work without a password
+- The download section states honestly that there is no public download button
+- The JSON-LD markup lists the current program version
 
 ## [0.1.17] - 2026-12-26
 
-### Исправлено
+### Fixed
 
-- Терминал больше не падает при резком изменении размера окна
-- После SSH-входа интерфейс сразу открывает рабочую область, не дожидаясь списка контейнеров
+- The terminal no longer crashes when the window is resized abruptly
+- After SSH sign-in, the interface opens the workspace immediately and does not wait for the container list
 
 ## [0.1.16] - 2026-12-26
 
-### Добавлено
+### Added
 
-- В подключённом сервере появился интерактивный SSH-терминал
+- A connected server now has an interactive SSH terminal
 
 ## [0.1.15] - 2026-12-26
 
-### Добавлено
+### Added
 
-- Продающая страница программы на русском и английском
-- SEO-набор: метаданные, Open Graph, JSON-LD, sitemap, robots и манифест
+- Product page of the app in Russian and English
+- SEO set: metadata, Open Graph, JSON-LD, sitemap, robots, and a manifest
 
 ## [0.1.14] - 2026-12-26
 
-### Исправлено
+### Fixed
 
-- Аптайм контейнера в таблице показывается на выбранном языке
+- Container uptime in the table is shown in the selected language
 
 ## [0.1.13] - 2026-12-26
 
-### Добавлено
+### Added
 
-- В настройках можно выбрать светлую или тёмную тему
-- Интерфейс переключается между русским и английским
+- Settings let you choose a light or dark theme
+- The interface switches between Russian and English
 
 ## [0.1.12] - 2026-12-26
 
-### Добавлено
+### Added
 
-- На дашборде и в разделе «Нагрузка» видно занятое место на диске сервера
-- Docker показывает, сколько занимают образы, контейнеры, тома и кэш сборки
-- У томов появился размер
+- The dashboard and the Load section show used disk space on the server
+- Docker shows how much space images, containers, volumes, and the build cache use
+- Volumes now have a size
 
 ## [0.1.11] - 2026-12-26
 
-### Исправлено
+### Fixed
 
-- В таблице контейнеров память больше не обрезается, когда открыта карточка
-- В карточке контейнера статус, состояние, здоровье и дата создания показываются по-русски
-- В списке серверов адрес больше не теряется за длинным логином
+- Memory in the container table is no longer clipped when a card is open
+- In the container card, status, state, health, and created date are shown in Russian
+- In the server list, the address is no longer lost behind a long login
 
 ## [0.1.10] - 2026-12-26
 
-### Исправлено
+### Fixed
 
-- На подключённом сервере таблица контейнеров больше не сжимает имя, CPU и память, когда открыта карточка
-- В логах и терминале список слева оставляет читаемое имя контейнера
-- CPU на дашборде показывается как доля всех ядер сервера, без переноса длинной строки
+- On a connected server, the container table no longer squeezes the name, CPU, and memory when a card is open
+- In logs and the terminal, the list on the left keeps a readable container name
+- CPU on the dashboard is shown as a share of all server cores, without wrapping a long line
 
 ## [0.1.9] - 2026-12-26
 
-### Изменено
+### Changed
 
-- Интерфейс стал спокойнее: меньше кнопок на строке сервера, поиск по списку и действия в меню
-- Пустой экран ведёт к добавлению сервера, а настройки и журнал открываются сверху, без пустого отступа
-- На узком окне меню разделов больше не обрезается у края
+- The interface is calmer: fewer buttons on a server row, search in the list, and actions in a menu
+- The empty screen leads to adding a server, and settings and the journal open from the top without empty spacing
+- On a narrow window, the section menu is no longer clipped at the edge
 
-### Исправлено
+### Fixed
 
-- React Doctor больше не находит замечаний в интерфейсе
+- React Doctor no longer finds issues in the interface
 
 ## [0.1.8] - 2026-12-26
 
-### Добавлено
+### Added
 
-- Тесты чистых функций логов, ANSI, статистики и русских склонений
+- Tests for pure functions of logs, ANSI, statistics, and Russian plural forms
 
-### Исправлено
+### Fixed
 
-- Строки журнала действий больше не зависят от номера в списке
+- Action journal rows no longer depend on the index in the list
 
 ## [0.1.7] - 2026-12-24
 
-### Изменено
+### Changed
 
-- Раскладка подстраивается под ширину окна: таблица, карточки, логи, Compose и настройки
-- На узком окне список и панель контейнера больше не сжимаются рядом
-- Кнопки действий остаются доступны, даже если часть колонок скрыта
+- The layout adapts to the window width: table, cards, logs, Compose, and settings
+- On a narrow window, the list and the container panel no longer shrink side by side
+- Action buttons stay available even if some columns are hidden
 
 ## [0.1.6] - 2026-12-24
 
-### Исправлено
+### Fixed
 
-- В таблице контейнеров снова помещаются все кнопки действий, включая удаление
+- The container table again fits all action buttons, including delete
 
 ## [0.1.5] - 2026-12-24
 
-### Исправлено
+### Fixed
 
-- На узком окне логи больше не делят место со сжатым списком контейнеров
-- На узкой панели логов строки переносятся, чтобы текст не обрезался
+- On a narrow window, logs no longer share space with a squeezed container list
+- On a narrow logs panel, lines wrap so the text is not clipped
 
 ## [0.1.4] - 2026-12-24
 
-### Изменено
+### Changed
 
-- Вкладка логов открывает широкую панель
-- Время, поток и текст строки стоят отдельно
-- Длинные строки читаются горизонтальной прокруткой, перенос включается отдельно
+- The logs tab opens a wide panel
+- Time, stream, and line text are shown separately
+- Long lines are read with horizontal scrolling; wrapping is enabled separately
 
 ## [0.1.3] - 2026-12-24
 
-### Добавлено
+### Added
 
-- Автоматическая очистка кэша Cargo после `tauri:dev`, Linux-сборки и Windows-сборки
-- Команда `npm run clean:cache`
+- Automatic Cargo cache cleanup after `tauri:dev`, the Linux build, and the Windows build
+- The `npm run clean:cache` command
 
-### Изменено
+### Changed
 
-- Отладочная сборка больше не хранит полные символы зависимостей и инкрементальный кэш
+- The debug build no longer keeps full dependency symbols and the incremental cache
 
 ## [0.1.2] - 2026-12-24
 
-### Добавлено
+### Added
 
-- Документация для публикации: README, руководство пользователя, сборка, архитектура и безопасность
+- Documentation for publication: README, user guide, build, architecture, and security
 
 ## [0.1.1] - 2026-12-24
 
-### Добавлено
+### Added
 
-- История `docker stats` текущего сеанса, графики и раздел «Нагрузка»
-- Отображение CPU как суммы по контейнерам относительно всех ядер сервера
+- Current-session `docker stats` history, charts, and the Load section
+- CPU is shown as the sum across containers relative to all server cores
 
-### Исправлено
+### Fixed
 
-- Сводка CPU больше не усредняет проценты контейнеров
-- Скорость сети сервера считается по контейнерам, без ложного всплеска при старте нового контейнера
+- The CPU summary no longer averages container percentages
+- Server network speed is calculated from containers, without a false spike when a new container starts
 
 ## [0.1.0] - 2026-12-23
 
-### Добавлено
+### Added
 
-- Первая версия: SSH-подключение, контейнеры, логи, терминал, образы, тома, сети, Compose, сводка, журнал и настройки
+- First version: SSH connection, containers, logs, terminal, images, volumes, networks, Compose, summary, journal, and settings

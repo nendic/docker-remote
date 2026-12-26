@@ -1,35 +1,35 @@
-# Безопасность
+# Security
 
 ## SSH
 
-Приложение вызывает системный клиент `ssh`. Поддерживаются ключ, пароль и ProxyJump. Пароль или passphrase можно сохранить на выбранный срок. Сохранённые секреты шифруются AES-GCM и лежат в `~/.config/docker-remote/secrets.json`. Ключ шифрования хранится рядом в `secret.key`. На Unix файлы настроек получают права `0600`.
+The app calls the system `ssh` client. It supports a key, a password, and ProxyJump. You can save a password or passphrase for a chosen period. Saved secrets are encrypted with AES-GCM and stored in `~/.config/docker-remote/secrets.json`. The encryption key is stored next to them in `secret.key`. On Unix, settings files get `0600` permissions.
 
-Экспорт настроек содержит только список серверов. Пароли в файл экспорта не записываются.
+A settings export contains only the server list. Passwords are not written to the export file.
 
-## Команды Docker
+## Docker commands
 
-Идентификаторы контейнеров, образов, томов и сетей проверяются перед выполнением. Имена и пути экранируются для удалённой оболочки. Compose-команды берут каталог проекта и файлы конфигурации из меток контейнера.
+Container, image, volume, and network identifiers are validated before a command runs. Names and paths are escaped for the remote shell. Compose commands take the project directory and configuration files from container labels.
 
-Опасные действия требуют подтверждения:
+Dangerous actions require confirmation:
 
-- удаление контейнера, образа или тома
+- deleting a container, image, or volume
 - `docker compose down`
-- команды с потенциально разрушительными словами
+- commands with potentially destructive words
 
-## Журнал
+## Journal
 
-Действия пользователя пишутся в `~/.config/docker-remote/audit.jsonl`. Журнал хранит последние 500 записей.
+User actions are written to `~/.config/docker-remote/audit.jsonl`. The journal keeps the last 500 entries.
 
-## Что не класть в git
+## What not to put in git
 
-Не добавляйте в репозиторий:
+Do not add these to the repository:
 
 - `~/.config/docker-remote/`
-- `secrets.json`, `secret.key`, `hosts.json` с боевых машин
-- приватные SSH-ключи
-- файлы `.env` с паролями
-- собранные пакеты и каталоги `node_modules`, `dist`, `src-tauri/target`
+- `secrets.json`, `secret.key`, or `hosts.json` from production machines
+- private SSH keys
+- `.env` files with passwords
+- built packages and the `node_modules`, `dist`, and `src-tauri/target` directories
 
-## Ограничения
+## Limitations
 
-Приложение управляет Docker через SSH-пользователя. Оно не заменяет сетевую изоляцию сервера и не проверяет содержимое команд, которые пользователь сам вводит в терминале контейнера или в терминале сервера. Перед удалением данных на боевом сервере читайте текст подтверждения.
+The app manages Docker as the SSH user. It does not replace network isolation of the server and does not inspect the content of commands that the user types in the container terminal or the server terminal. Before you delete data on a production server, read the confirmation text.

@@ -1,76 +1,76 @@
-# Сборка и разработка
+# Build and development
 
-## Что нужно установить
+## What to install
 
-- Node.js 20 или новее и npm
-- Rust stable и Cargo
-- системный `ssh`
-- для Linux-сборки: WebKitGTK 4.1, GTK 3 и связанные `-dev` пакеты
+- Node.js 20 or newer and npm
+- Rust stable and Cargo
+- the system `ssh` client
+- for a Linux build: WebKitGTK 4.1, GTK 3, and the related `-dev` packages
 
-Если системные `-dev` пакеты ставить нельзя, скрипт скачает их в `~/.local/tauri-sysroot`:
+If you cannot install the system `-dev` packages, the script downloads them into `~/.local/tauri-sysroot`:
 
 ```bash
 bash scripts/setup-linux-deps.sh
 ```
 
-Скрипты `tauri:dev` и `tauri:build` сами подключают этот sysroot.
+The `tauri:dev` and `tauri:build` scripts attach this sysroot themselves.
 
-## Команды
+## Commands
 
-| Команда | Действие |
+| Command | Action |
 | --- | --- |
-| `npm install` | Ставит зависимости интерфейса |
-| `npm run tauri:dev` | Запускает окно разработки на порту 1420 |
-| `npm run tauri:build` | Собирает deb-пакет |
-| `npm run tauri:build:windows` | Собирает установщик Windows NSIS |
-| `npm run clean:cache` | Удаляет кэш Cargo и сохраняет готовые пакеты |
-| `npx tsc --noEmit` | Проверяет типы интерфейса |
-| `npm test` | Запускает тесты чистых функций интерфейса |
-| `npm run landing` | Открывает лендинг на порту 4173 |
-| `cargo test --manifest-path src-tauri/Cargo.toml` | Запускает тесты Rust |
+| `npm install` | Installs UI dependencies |
+| `npm run tauri:dev` | Starts the development window on port 1420 |
+| `npm run tauri:build` | Builds the deb package |
+| `npm run tauri:build:windows` | Builds the Windows NSIS installer |
+| `npm run clean:cache` | Removes the Cargo cache and keeps finished packages |
+| `npx tsc --noEmit` | Checks UI types |
+| `npm test` | Runs UI pure-function tests |
+| `npm run landing` | Opens the landing page on port 4173 |
+| `cargo test --manifest-path src-tauri/Cargo.toml` | Runs Rust tests |
 
-Для Linux-команд Cargo используйте окружение sysroot:
+For Linux Cargo commands, use the sysroot environment:
 
 ```bash
 bash scripts/tauri-env.sh cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
-## Структура репозитория
+## Repository layout
 
 ```text
-src/                 интерфейс React
-src/components/      экраны и виджеты
-src-tauri/src/       команды Tauri, SSH, Docker, секреты
-scripts/             окружение сборки
-docs/                документация
-landing/             продающая страница и SEO-файлы
+src/                 React UI
+src/components/      screens and widgets
+src-tauri/src/       Tauri commands, SSH, Docker, secrets
+scripts/             build environment
+docs/                documentation
+landing/             product page and SEO files
 ```
 
-Интерфейс собирается Vite. Окно приложения открывает Tauri 2. Команды Docker выполняются через системный SSH на удалённом сервере.
+The UI is built with Vite. Tauri 2 opens the app window. Docker commands run over the system SSH client on the remote server.
 
-## Проверка перед публикацией
+## Check before publication
 
-1. Убедитесь, что в коммит не попали `node_modules`, `dist`, `src-tauri/target` и файлы из `~/.config/docker-remote/`.
-2. Выполните `npx tsc --noEmit`.
-3. Выполните `npm test` и тесты Rust.
-4. Соберите пакет командой `npm run tauri:build`.
-5. Отправьте изменения в репозиторий `https://github.com/nendic/docker-remote`.
-6. После push откройте вкладку Actions и скачайте артефакты deb-пакета и установщика Windows из успешного запуска.
-7. Чтобы опубликовать пакеты для лендинга, создайте тег `v*` после согласования версии. Workflow релиза приложит `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`.
+1. Make sure the commit does not include `node_modules`, `dist`, `src-tauri/target`, or files from `~/.config/docker-remote/`.
+2. Run `npx tsc --noEmit`.
+3. Run `npm test` and the Rust tests.
+4. Build the package with `npm run tauri:build`.
+5. Push the changes to `https://github.com/nendic/docker-remote`.
+6. After the push, open the Actions tab and download the deb package and Windows installer artifacts from a successful run.
+7. To publish packages for the landing page, create a `v*` tag after the version is agreed. The release workflow attaches `docker-remote-linux-amd64.deb` and `docker-remote-windows-x64.exe`.
 
-Версия приложения задаётся одновременно в `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` и `src-tauri/Cargo.lock`.
+The app version is set at the same time in `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and `src-tauri/Cargo.lock`.
 
-В репозиторий входят `Cargo.lock` и `package-lock.json`: это приложение, lock-файлы фиксируют сборку.
+The repository includes `Cargo.lock` and `package-lock.json`: this is an application, and lock files pin the build.
 
-## Порт разработки
+## Development port
 
-`npm run tauri:dev` занимает `127.0.0.1:1420`. Если порт уже занят, закройте предыдущий процесс разработки.
+`npm run tauri:dev` uses `127.0.0.1:1420`. If the port is already taken, close the previous development process.
 
-## Кэш сборки
+## Build cache
 
-Каталог `src-tauri/target` нужен только на время компиляции. Скрипты `tauri:dev`, `tauri:build` и `tauri:build:windows` удаляют этот кэш после работы и оставляют готовые deb и NSIS-пакеты. Инкрементальная компиляция отключена, чтобы кэш не разрастался во время разработки.
+The `src-tauri/target` directory is needed only during compilation. The `tauri:dev`, `tauri:build`, and `tauri:build:windows` scripts remove this cache after they finish and leave the finished deb and NSIS packages. Incremental compilation is disabled so the cache does not grow during development.
 
-Если место закончилось во время ручной команды Cargo, выполните:
+If disk space runs out during a manual Cargo command, run:
 
 ```bash
 npm run clean:cache

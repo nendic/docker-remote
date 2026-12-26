@@ -1,55 +1,55 @@
-# Архитектура
+# Architecture
 
-Docker Remote — приложение Tauri 2. Интерфейс написан на React и TypeScript. Системная часть написана на Rust.
+Docker Remote is a Tauri 2 application. The UI is written in React and TypeScript. The system layer is written in Rust.
 
-## Поток данных
+## Data flow
 
-1. Пользователь выбирает сервер в интерфейсе.
-2. React вызывает команду Tauri через `src/api.ts`.
-3. Rust берёт сохранённый сервер и секрет текущей сессии.
-4. Системный `ssh` выполняет команду на удалённом хосте.
-5. Docker CLI возвращает JSON или текст.
-6. Rust разбирает ответ и отдаёт его интерфейсу.
+1. The user selects a server in the UI.
+2. React calls a Tauri command through `src/api.ts`.
+3. Rust loads the saved server and the secret for the current session.
+4. The system `ssh` client runs the command on the remote host.
+5. The Docker CLI returns JSON or text.
+6. Rust parses the response and returns it to the UI.
 
-Пароль SSH передаётся через askpass того же исполняемого файла. Приложение не поднимает отдельный SSH-демон.
+The SSH password is passed through askpass of the same executable. The app does not start a separate SSH daemon.
 
-## Каталоги исходников
+## Source directories
 
-| Путь | Роль |
+| Path | Role |
 | --- | --- |
-| `src/App.tsx` | Точка входа интерфейса |
-| `src/preferences.ts` | Тема и язык интерфейса |
-| `src/i18n.ts` | Строки интерфейса на русском и английском |
-| `src/use-app-controller.ts` | Состояние окна, подключения и обновление данных |
-| `src/components/` | Боковая панель, таблицы, карточка контейнера, графики |
-| `src/stats-history.ts` | История `docker stats` текущего сеанса |
-| `src-tauri/src/commands.rs` | Команды, доступные интерфейсу |
-| `src-tauri/src/ssh.rs` | Запуск SSH и askpass |
-| `src-tauri/src/terminal.rs` | Терминал контейнера и интерактивная оболочка сервера |
-| `src-tauri/src/docker.rs` | Команды Docker и разбор ответов |
-| `src-tauri/src/disk.rs` | Занятое место на диске сервера и в Docker |
-| `src-tauri/src/resources.rs` | Образы, тома, сети и Compose |
-| `src-tauri/src/secrets.rs` | Шифрование сохранённых паролей |
-| `src-tauri/src/store.rs` | Список серверов и экспорт настроек |
-| `src-tauri/src/validate.rs` | Проверка идентификаторов и путей |
+| `src/App.tsx` | UI entry point |
+| `src/preferences.ts` | Theme and UI language |
+| `src/i18n.ts` | UI strings in Russian and English |
+| `src/use-app-controller.ts` | Window state, connection, and data refresh |
+| `src/components/` | Sidebar, tables, container card, charts |
+| `src/stats-history.ts` | Current-session `docker stats` history |
+| `src-tauri/src/commands.rs` | Commands available to the UI |
+| `src-tauri/src/ssh.rs` | SSH launch and askpass |
+| `src-tauri/src/terminal.rs` | Container terminal and interactive server shell |
+| `src-tauri/src/docker.rs` | Docker commands and response parsing |
+| `src-tauri/src/disk.rs` | Used space on the server disk and in Docker |
+| `src-tauri/src/resources.rs` | Images, volumes, networks, and Compose |
+| `src-tauri/src/secrets.rs` | Encryption of saved passwords |
+| `src-tauri/src/store.rs` | Server list and settings export |
+| `src-tauri/src/validate.rs` | Identifier and path validation |
 
-## Обновление статистики
+## Statistics refresh
 
-Пока сервер подключён, интерфейс раз в 5 секунд запрашивает список контейнеров и `docker stats --no-stream`. Снимок добавляется в кольцевую историю примерно за последний час. Скорость сети считается по разнице накопительных счётчиков каждого контейнера.
+While a server is connected, the UI requests the container list and `docker stats --no-stream` every 5 seconds. The snapshot is added to a ring history of about the last hour. Network speed is calculated from the difference of each container’s cumulative counters.
 
-Число ядер сервера читается командой `docker info --format '{{.NCPU}}'`. Дашборд показывает сумму CPU контейнеров относительно `число_ядер * 100%`.
+The server core count is read with `docker info --format '{{.NCPU}}'`. The dashboard shows the sum of container CPU relative to `core_count * 100%`.
 
-Занятое место читается реже, раз в 30 секунд: `df` для корня сервера и каталога Docker, плюс `docker system df`. Размеры томов берутся из `docker system df -v`.
+Used space is read less often, every 30 seconds: `df` for the server root and the Docker directory, plus `docker system df`. Volume sizes come from `docker system df -v`.
 
-## Локальные файлы
+## Local files
 
-Каталог конфигурации: `~/.config/docker-remote/`.
+Configuration directory: `~/.config/docker-remote/`.
 
-| Файл | Содержимое |
+| File | Contents |
 | --- | --- |
-| `hosts.json` | Список серверов без паролей |
-| `secrets.json` | Зашифрованные пароли и сроки хранения |
-| `secret.key` | Ключ шифрования секретов |
-| `audit.jsonl` | Журнал действий |
+| `hosts.json` | Server list without passwords |
+| `secrets.json` | Encrypted passwords and retention periods |
+| `secret.key` | Secret encryption key |
+| `audit.jsonl` | Action journal |
 
-Эти файлы создаёт само приложение. В git их класть не нужно.
+The app creates these files itself. They do not belong in git.

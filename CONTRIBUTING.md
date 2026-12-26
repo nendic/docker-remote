@@ -1,15 +1,15 @@
-# Как вносить изменения
+# Contributing
 
-1. Создайте ветку от `main`.
-2. Внесите изменение и проверьте его командами из [docs/development.md](docs/development.md).
-3. Поднимите patch-версию во всех файлах версии.
-4. Добавьте запись в [CHANGELOG.md](CHANGELOG.md).
-5. Откройте запрос на слияние с кратким описанием причины изменения.
+1. Create a branch from `main`.
+2. Make the change and check it with the commands in [docs/development.md](docs/development.md).
+3. Bump the patch version in every version file.
+4. Add an entry to [CHANGELOG.md](CHANGELOG.md).
+5. Open a merge request with a short description of why the change was made.
 
-Сообщение коммита пишите в формате Conventional Commits, например `fix: restore compose logs for relative paths`.
+Write the commit message in Conventional Commits format, for example `fix: restore compose logs for relative paths`.
 
-Не коммитьте пароли, ключи, `.env`, `hosts.json`, `audit.jsonl`, каталог `~/.config/docker-remote/` и артефакты сборки.
+Do not commit passwords, keys, `.env`, `hosts.json`, `audit.jsonl`, the `~/.config/docker-remote/` directory, or build artifacts.
 
-Лендинг проверяйте командой `npm run landing`. Боевые адреса серверов на страницу не выносите.
+Check the landing page with `npm run landing`. Do not put production server addresses on the page.
 
-Репозиторий: [github.com/nendic/docker-remote](https://github.com/nendic/docker-remote).
+Repository: [github.com/nendic/docker-remote](https://github.com/nendic/docker-remote).

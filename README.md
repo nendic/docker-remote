@@ -2,69 +2,67 @@
 
 Desktop app for Ubuntu and Windows. It manages Docker containers on remote servers over SSH and does not install an agent on the server.
 
-Настольное приложение для Ubuntu и Windows. Управляет Docker-контейнерами на удалённых серверах по SSH.
+Repository: [github.com/nendic/docker-remote](https://github.com/nendic/docker-remote)
 
-Репозиторий: [github.com/nendic/docker-remote](https://github.com/nendic/docker-remote)
+Current version: **0.1.23**.
 
-Текущая версия: **0.1.23**.
+## Landing page
 
-## Лендинг
+The product page lives in [`landing/`](landing/). It has Russian and English versions, a privacy page, and SEO files.
 
-Продающая страница лежит в каталоге [`landing/`](landing/). Есть русская и английская версии, страница конфиденциальности и SEO-файлы.
-
-Локальный просмотр:
+Local preview:
 
 ```bash
 npm run landing
 ```
 
-Откройте `http://127.0.0.1:4173/`. Английская версия: `http://127.0.0.1:4173/en/`.
+Open `http://127.0.0.1:4173/`. English version: `http://127.0.0.1:4173/en/`.
 
-Публичная страница: [nendic.github.io/docker-remote/landing](https://nendic.github.io/docker-remote/landing/).
+Public page: [nendic.github.io/docker-remote/landing](https://nendic.github.io/docker-remote/landing/).
 
-На GitHub можно открыть исходники страницы, например [`landing/index.html`](landing/index.html). Отдельный публичный адрес сайта ещё не публиковался. Лендинг определяет систему посетителя и предлагает пакет из последнего релиза GitHub. Подробности — в [docs/landing.md](docs/landing.md).
+On GitHub you can open the page sources, for example [`landing/index.html`](landing/index.html). A separate public site address has not been published yet. The landing page detects the visitor’s system and offers a package from the latest GitHub release. Details are in [docs/landing.md](docs/landing.md).
 
-## Возможности
+## Features
 
-- Несколько серверов: SSH-ключ или пароль, группы, ProxyJump, копирование подключения и импорт из `~/.ssh/config`
-- Список контейнеров, фильтры, поиск, пауза, healthcheck и массовые действия
-- Автообновление каждые 5 секунд, уведомление об остановке контейнера
-- Нагрузка CPU, памяти, сети и диска; отдельно видно занятое место на сервере и раскладку Docker по образам, контейнерам, томам и кэшу
-- История статистики текущего сеанса, графики за 5 минут, 15 минут и 1 час, раздел «Нагрузка»
-- Логи с ANSI-оформлением, поток в реальном времени, поиск и сохранение в файл
-- Команды внутри контейнера, терминал контейнера и SSH-терминал сервера
-- Образы, тома, сети и Compose
-- Сводка по серверам, журнал действий, экспорт и импорт списка серверов без паролей
-- Сохранение пароля на выбранный срок и запуск Docker через sudo
-- Светлая и тёмная тема, русский и английский язык
+- Multiple servers: SSH key or password, groups, ProxyJump, copying a connection, and import from `~/.ssh/config`
+- Container list, filters, search, pause, healthcheck, and bulk actions
+- Auto-refresh every 5 seconds and a notification when a container stops
+- CPU, memory, network, and disk load; used space on the server is shown separately, along with Docker usage for images, containers, volumes, and cache
+- Statistics history for the current session, charts for 5 minutes, 15 minutes, and 1 hour, and a Load section
+- Logs with ANSI styling, live stream, search, and save to file
+- Commands inside a container, a container terminal, and an SSH terminal on the server
+- Images, volumes, networks, and Compose
+- Server summary, action journal, and export or import of the server list without passwords
+- Saving a password for a chosen period and running Docker through sudo
+- Light and dark theme, Russian and English language
 
-Подробности:
+Details:
 
-- [Как пользоваться](docs/usage.md)
-- [Сборка и разработка](docs/development.md)
-- [Архитектура](docs/architecture.md)
-- [Безопасность](docs/security.md)
-- [Лендинг и SEO](docs/landing.md)
-- [Как вносить изменения](CONTRIBUTING.md)
-- [История изменений](CHANGELOG.md)
+- [User guide](docs/usage.md)
+- [Build and development](docs/development.md)
+- [Architecture](docs/architecture.md)
+- [Security](docs/security.md)
+- [Landing page and SEO](docs/landing.md)
+- [Contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
 
-## Требования
+## Requirements
 
-На компьютере с приложением:
+On the computer that runs the app:
 
-- Ubuntu 24.04 или новее, либо Windows 10/11
-- системный клиент OpenSSH (`ssh`)
-- для запуска готового deb-пакета: `openssh-client`, `libwebkit2gtk-4.1-0`, `libgtk-3-0`
+- Ubuntu 24.04 or newer, or Windows 10/11
+- the system OpenSSH client (`ssh`)
+- to run a ready-made deb package: `openssh-client`, `libwebkit2gtk-4.1-0`, `libgtk-3-0`
 
-На удалённом сервере:
+On the remote server:
 
 - Docker
-- SSH-доступ
-- пользователь SSH может выполнять `docker` или `sudo docker` без пароля
+- SSH access
+- the SSH user can run `docker` or `sudo docker` without a password
 
-Добавлять локального пользователя в группу `docker` нужно только если Docker установлен на том же компьютере, где запущено приложение. Для удалённых серверов важны права пользователя SSH на самом сервере.
+Add the local user to the `docker` group only if Docker is installed on the same computer where the app runs. For remote servers, the SSH user’s permissions on that server are what matter.
 
-## Быстрый старт
+## Quick start
 
 ```bash
 git clone https://github.com/nendic/docker-remote.git
@@ -74,72 +72,72 @@ npm install
 npm run tauri:dev
 ```
 
-Если пакеты разработки WebKitGTK уже установлены в систему:
+If the WebKitGTK development packages are already installed on the system:
 
 ```bash
 npm install
 npm run tauri dev
 ```
 
-Откроется окно Docker Remote. Вкладка браузера `http://localhost:1420` без оболочки Tauri к серверам не подключается.
+The Docker Remote window opens. The browser tab `http://localhost:1420` without the Tauri shell does not connect to servers.
 
-## Скачать
+## Download
 
-Лендинг смотрит систему браузера: для Linux предлагает пакет Ubuntu, для Windows — установщик. Другую систему можно выбрать на странице.
+The landing page reads the browser’s system: it offers the Ubuntu package for Linux and the installer for Windows. You can choose another system on the page.
 
-После публикации релиза по тегу `v*` файлы доступны по постоянным ссылкам последнего релиза:
+After a release is published from a `v*` tag, files are available at persistent latest-release links:
 
 - Ubuntu: [docker-remote-linux-amd64.deb](https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-linux-amd64.deb)
 - Windows: [docker-remote-windows-x64.exe](https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-windows-x64.exe)
 
-Страница последнего релиза: [github.com/nendic/docker-remote/releases/latest](https://github.com/nendic/docker-remote/releases/latest)
+Latest release page: [github.com/nendic/docker-remote/releases/latest](https://github.com/nendic/docker-remote/releases/latest)
 
-Пока релиза нет, лендинг не выдаёт отсутствующий файл за готовый пакет и ведёт на страницу релизов и на [Actions](https://github.com/nendic/docker-remote/actions).
+Until a release exists, the landing page does not present a missing file as a ready package and points to the releases page and to [Actions](https://github.com/nendic/docker-remote/actions).
 
-## Сборка
+## Build
 
-deb-пакет для Ubuntu:
+deb package for Ubuntu:
 
 ```bash
 npm run tauri:build
 ```
 
-Пакет появится в `src-tauri/target/release/bundle/deb/`. После сборки кэш Cargo удаляется автоматически, готовый пакет остаётся.
+The package appears in `src-tauri/target/release/bundle/deb/`. After the build, the Cargo cache is removed automatically and the finished package remains.
 
-Установщик Windows можно собрать на Ubuntu после подготовки кросс-окружения:
+You can build the Windows installer on Ubuntu after preparing the cross environment:
 
 ```bash
 bash scripts/setup-windows-cross.sh
 npm run tauri:build:windows
 ```
 
-GitHub Actions собирает проект после push в `main`, в pull request и по ручному запуску. Откройте [вкладку Actions](https://github.com/nendic/docker-remote/actions), выберите нужный запуск и скачайте артефакты:
+GitHub Actions builds the project after a push to `main`, on a pull request, and on a manual run. Open the [Actions tab](https://github.com/nendic/docker-remote/actions), choose the run you need, and download the artifacts:
 
-- `docker-remote-linux-deb` — deb-пакет для Ubuntu
-- `docker-remote-windows-nsis` — установщик Windows
+- `docker-remote-linux-deb` — deb package for Ubuntu
+- `docker-remote-windows-nsis` — Windows installer
 
-Артефакты доступны, пока GitHub хранит этот запуск.
+Artifacts stay available for as long as GitHub keeps that run.
 
-Релиз публикуется отдельно: создайте тег вида `v0.1.23` и отправьте его в репозиторий. Workflow релиза соберёт пакеты и приложит к релизу файлы с постоянными именами `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`. Условия распространения согласуйте до выдачи сборки.
+A release is published separately: create a tag such as `v0.1.23` and push it to the repository. The release workflow builds the packages and attaches files with the persistent names `docker-remote-linux-amd64.deb` and `docker-remote-windows-x64.exe`. Agree on distribution terms before you share a build.
 
-## Как начать работу
+## Getting started
 
-1. Нажмите «Добавить» и укажите адрес сервера, пользователя и способ входа.
-2. Выберите сервер в списке слева.
-3. Откройте контейнер, чтобы посмотреть обзор, логи, графики нагрузки или отправить команду.
+1. Click **Add** and enter the server address, user, and sign-in method.
+2. Select the server in the list on the left.
+3. Open a container to see the overview, logs, load charts, or to send a command.
 
-Список серверов, журнал и сохранённые пароли хранятся в `~/.config/docker-remote/`. Пароли шифруются и не попадают в экспорт настроек.
+The server list, journal, and saved passwords are stored in `~/.config/docker-remote/`. Passwords are encrypted and are not included in a settings export.
 
-## Безопасность
+## Security
 
-Приложение вызывает системный `ssh` и проверяет идентификаторы контейнеров, образов и томов. Удаление, остановка Compose и опасные команды требуют подтверждения. Подробности — в [docs/security.md](docs/security.md).
+The app calls the system `ssh` client and validates container, image, and volume identifiers. Deleting, stopping Compose, and dangerous commands require confirmation. Details are in [docs/security.md](docs/security.md).
 
-## Репозиторий
+## Repository
 
-В git входят исходники, документация, лендинг и lock-файлы. Не входят `node_modules`, `dist`, `src-tauri/target`, секреты и локальные настройки.
+Git includes the sources, documentation, landing page, and lock files. It does not include `node_modules`, `dist`, `src-tauri/target`, secrets, or local settings.
 
-Перед коммитом проверьте `git status`: в списке не должно быть паролей, ключей, `.env`, `hosts.json`, `audit.jsonl` и каталога `~/.config/docker-remote/`.
+Before a commit, check `git status`: the list must not contain passwords, keys, `.env`, `hosts.json`, `audit.jsonl`, or the `~/.config/docker-remote/` directory.
 
-## Лицензия
+## License
 
-Проект внутренний. Отдельная открытая лицензия не публиковалась. Перед выкладкой в общий доступ согласуйте условия распространения.
+This is an internal project. A separate open-source license has not been published. Before making the project public, agree on distribution terms.

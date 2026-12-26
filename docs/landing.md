@@ -1,40 +1,40 @@
-# Лендинг
+# Landing page
 
-Каталог `landing/` содержит продающую страницу Docker Remote на русском и английском. Каталог входит в репозиторий.
+The `landing/` directory contains the Docker Remote product page in Russian and English. The directory is part of the repository.
 
-## Как открыть локально
+## Open locally
 
 ```bash
 npm run landing
 ```
 
-Страница будет доступна по адресу `http://127.0.0.1:4173/`. Английская версия открывается по адресу `http://127.0.0.1:4173/en/`.
+The page is available at `http://127.0.0.1:4173/`. The English version opens at `http://127.0.0.1:4173/en/`.
 
-Лендинг не заменяет окно приложения. `npm run tauri:dev` по-прежнему занимает порт `1420`.
+The landing page does not replace the app window. `npm run tauri:dev` still uses port `1420`.
 
-На GitHub исходники открываются из каталога `landing/`. Публичная страница: `https://nendic.github.io/docker-remote/landing/`. Английская версия: `https://nendic.github.io/docker-remote/landing/en/`.
+On GitHub, the sources open from the `landing/` directory. Public page: `https://nendic.github.io/docker-remote/landing/`. English version: `https://nendic.github.io/docker-remote/landing/en/`.
 
-## Что входит в SEO
+## SEO contents
 
-- отдельные заголовки, описания и canonical для русской и английской страниц
-- `hreflang` и языковые версии
-- Open Graph и Twitter Card с изображениями `1200×630`
-- JSON-LD: организация, сайт, программа и блок вопросов
-- `robots.txt`, `sitemap.xml`, `site.webmanifest` и `llms.txt`
-- страница конфиденциальности и `404.html` с `noindex`
+- separate titles, descriptions, and canonical URLs for the Russian and English pages
+- `hreflang` and language versions
+- Open Graph and Twitter Card with `1200×630` images
+- JSON-LD: organization, website, software, and a questions block
+- `robots.txt`, `sitemap.xml`, `site.webmanifest`, and `llms.txt`
+- a privacy page and `404.html` with `noindex`
 
-## Публичный адрес
+## Public address
 
-Сейчас сайт открывается по адресу `https://nendic.github.io/docker-remote/landing/`. Этот адрес указан в:
+The site currently opens at `https://nendic.github.io/docker-remote/landing/`. This address is set in:
 
 - `landing/site.json`
-- HTML-страницах
+- the HTML pages
 - `landing/sitemap.xml`
 - `landing/robots.txt`
 - `landing/llms.txt`
 
-Ссылки внутри страниц относительные, поэтому лендинг работает и локально, и в подкаталоге GitHub Pages. Корень `https://nendic.github.io/docker-remote/` сейчас отдаёт оболочку приложения, а не лендинг.
+Links inside the pages are relative, so the landing page works both locally and in the GitHub Pages subdirectory. The root `https://nendic.github.io/docker-remote/` currently serves the app shell, not the landing page.
 
-На макете окна используются вымышленные имена серверов. Боевые адреса и названия машин на лендинг не выносите.
+The window mockup uses fictional server names. Do not put production addresses or machine names on the landing page.
 
-Блок скачивания определяет Ubuntu/Linux или Windows в браузере и предлагает файл из последнего релиза GitHub. Другую систему можно выбрать кнопками на странице. Постоянные ссылки: `https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-linux-amd64.deb` и `https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-windows-x64.exe`. Пока релиза нет, страница ведёт на `https://github.com/nendic/docker-remote/releases/latest` и не подставляет отсутствующий файл.
+The download block detects Ubuntu/Linux or Windows in the browser and offers a file from the latest GitHub release. You can choose another system with buttons on the page. Persistent links: `https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-linux-amd64.deb` and `https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-windows-x64.exe`. Until a release exists, the page points to `https://github.com/nendic/docker-remote/releases/latest` and does not substitute a missing file.

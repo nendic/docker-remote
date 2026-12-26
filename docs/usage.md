@@ -1,86 +1,86 @@
-# Как пользоваться Docker Remote
+# How to use Docker Remote
 
-Это руководство описывает основные сценарии работы с приложением.
+This guide describes the main ways to work with the app.
 
-## Добавить сервер
+## Add a server
 
-1. Нажмите «Добавить».
-2. Укажите имя, адрес, порт, пользователя и способ входа.
-3. Для ключа задайте путь, например `~/.ssh/id_rsa`.
-4. При необходимости выберите группу, ProxyJump и запуск Docker через sudo.
-5. Сохраните сервер.
+1. Click **Add**.
+2. Enter the name, address, port, user, and sign-in method.
+3. For a key, set the path, for example `~/.ssh/id_rsa`.
+4. If needed, choose a group, ProxyJump, and running Docker through sudo.
+5. Save the server.
 
-Кнопка «Импорт» читает хосты из `~/.ssh/config`. Список можно искать по имени или адресу. Действия над сервером открываются кнопкой «⋯»: изменить, скопировать или удалить запись.
+The **Import** button reads hosts from `~/.ssh/config`. You can search the list by name or address. Server actions open from the **⋯** button: edit, copy, or delete the entry.
 
-## Подключиться
+## Connect
 
-Выберите сервер в списке слева. При входе по паролю приложение запросит пароль. Его можно сохранить на срок от 1 до 90 дней. Пункт «Забыть пароль» в меню сервера удаляет сохранённый пароль.
+Select a server in the list on the left. If you sign in with a password, the app asks for the password. You can save it for 1 to 90 days. **Forget password** in the server menu deletes the saved password.
 
-После подключения доступны разделы:
+After you connect, these sections are available:
 
-| Раздел | Назначение |
+| Section | Purpose |
 | --- | --- |
-| Контейнеры | Список, фильтры, нагрузка и действия |
-| Образы | Список, загрузка и удаление |
-| Тома | Список и удаление |
-| Сети | Список сетей Docker |
-| Compose | Проекты, логи, stop, down, restart и up |
-| Нагрузка | Графики, топ контейнеров и замечания по ресурсам |
-| Терминал | Интерактивная SSH-оболочка на самом сервере |
-| Сводка | Состояние нескольких серверов |
-| Журнал | Локальная история действий |
-| Настройки | Тема, язык, экспорт и импорт списка серверов |
+| Containers | List, filters, load, and actions |
+| Images | List, pull, and delete |
+| Volumes | List and delete |
+| Networks | Docker network list |
+| Compose | Projects, logs, stop, down, restart, and up |
+| Load | Charts, top containers, and resource notes |
+| Terminal | Interactive SSH shell on the server itself |
+| Summary | State of several servers |
+| Journal | Local action history |
+| Settings | Theme, language, export, and import of the server list |
 
-## Управлять контейнерами
+## Manage containers
 
-В строке контейнера доступны остановка, перезапуск, логи, терминал и удаление. Несколько контейнеров можно выбрать флажками и выполнить массовое действие.
+A container row offers stop, restart, logs, terminal, and delete. You can select several containers with checkboxes and run a bulk action.
 
-Откройте контейнер, чтобы увидеть:
+Open a container to see:
 
-- обзор состояния, портов, IP и томов
-- графики CPU, памяти и скорости сети
-- логи с поиском и фильтром потока
-- форму команды
-- интерактивный терминал
+- an overview of state, ports, IP, and volumes
+- CPU, memory, and network speed charts
+- logs with search and a stream filter
+- a command form
+- an interactive terminal
 
-Удаление контейнера требует подтверждения.
+Deleting a container requires confirmation.
 
-## Читать логи
+## Read logs
 
-Вкладка «Логи» открывает широкую панель. Если окно недостаточно широкое, список контейнеров скрывается, и логи занимают всю рабочую область. Время стоит отдельно от текста. На узкой панели строки переносятся сами, на широкой их можно читать горизонтальной прокруткой. Кнопка «Перенос» переключает этот режим. «Следить» включает поток `docker logs -f`. Если прокрутить лог вверх, появится кнопка «К новым строкам». Цвета ANSI отображаются как оформление. Логи можно сохранить в файл. Закройте панель, чтобы вернуться к списку контейнеров.
+The **Logs** tab opens a wide panel. If the window is not wide enough, the container list is hidden and logs take the whole workspace. Time is shown separately from the text. On a narrow panel, lines wrap automatically; on a wide panel you can read them with horizontal scrolling. The **Wrap** button switches this mode. **Follow** starts the `docker logs -f` stream. If you scroll the log up, a **Jump to new lines** button appears. ANSI colors are shown as styling. You can save logs to a file. Close the panel to return to the container list.
 
-## Смотреть нагрузку
+## Watch load
 
-Пока сервер подключён, приложение каждые 5 секунд снимает `docker stats` и хранит историю текущего сеанса.
+While a server is connected, the app samples `docker stats` every 5 seconds and keeps the current session history.
 
-На дашборде:
+On the dashboard:
 
-- CPU — доля контейнеров от всех ядер сервера, например `12.4%`
-- память — занято и лимит или память хоста
-- сеть — текущая скорость приёма и передачи
-- диск — занято и свободно на сервере, плюс сколько места занимают образы, контейнеры, тома и кэш сборки
+- CPU — the containers’ share of all server cores, for example `12.4%`
+- memory — used amount and the limit or host memory
+- network — current receive and transmit speed
+- disk — used and free space on the server, plus how much space images, containers, volumes, and the build cache use
 
-В Docker **100% CPU = одно ядро**. Контейнер с `250%` использует примерно два с половиной ядра. Раздел «Нагрузка» показывает графики, топ контейнеров, место на диске и замечания, если память близка к лимиту или CPU резко вырос. В карточке контейнера строка «Диск I/O» показывает чтение и запись, а не занятое место.
+In Docker, **100% CPU = one core**. A container at `250%` uses about two and a half cores. The **Load** section shows charts, top containers, disk space, and notes if memory is close to the limit or CPU jumped sharply. In the container card, the **Disk I/O** row shows read and write, not used space.
 
-История графиков пропадает после закрытия приложения.
+Chart history disappears after you close the app.
 
 ## Compose
 
-Раздел Compose показывает проекты сервера. «Стоп» останавливает сервисы. «Down» удаляет контейнеры проекта и требует подтверждения. Для проекта используются пути из меток контейнера, включая относительный `docker-compose.yml`.
+The Compose section shows the server’s projects. **Stop** stops the services. **Down** removes the project containers and requires confirmation. A project uses paths from container labels, including a relative `docker-compose.yml`.
 
-## Настройки
+## Settings
 
-Экспорт сохраняет список серверов без паролей. Импорт может добавить записи или заменить текущий список после подтверждения.
+Export saves the server list without passwords. Import can add entries or replace the current list after confirmation.
 
-Тема и язык выбираются в том же разделе и сохраняются на этом компьютере.
+Theme and language are chosen in the same section and stored on this computer.
 
-## Если сервер не пускает
+## If the server refuses the connection
 
-Проверьте SSH с того же компьютера:
+Check SSH from the same computer:
 
 ```bash
 ssh user@host
 ssh user@host docker ps
 ```
 
-Если Docker доступен только через sudo, включите эту опцию в карточке сервера. Сообщение об ошибке sudo не должно запрашивать SSH-пароль повторно.
+If Docker is available only through sudo, turn that option on in the server card. A sudo error message should not ask for the SSH password again.
