@@ -6,7 +6,7 @@ Desktop app for Ubuntu and Windows. It manages Docker containers on remote serve
 
 Репозиторий: [github.com/nendic/docker-remote](https://github.com/nendic/docker-remote)
 
-Текущая версия: **0.1.22**.
+Текущая версия: **0.1.23**.
 
 ## Лендинг
 
@@ -120,7 +120,7 @@ GitHub Actions собирает проект после push в `main`, в pull 
 
 Артефакты доступны, пока GitHub хранит этот запуск.
 
-Релиз публикуется отдельно: создайте тег вида `v0.1.22` и отправьте его в репозиторий. Workflow релиза соберёт пакеты и приложит к релизу файлы с постоянными именами `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`. Условия распространения согласуйте до выдачи сборки.
+Релиз публикуется отдельно: создайте тег вида `v0.1.23` и отправьте его в репозиторий. Workflow релиза соберёт пакеты и приложит к релизу файлы с постоянными именами `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`. Условия распространения согласуйте до выдачи сборки.
 
 ## Как начать работу
 

@@ -3,6 +3,12 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
 Версии следуют [семантическому версионированию](https://semver.org/lang/ru/).
 
+## [0.1.23] - 2026-12-26
+
+### Изменено
+
+- GitHub Actions использует версии действий на Node.js 24: checkout, setup-node, upload-artifact, download-artifact и публикация релиза
+
 ## [0.1.22] - 2026-12-26
 
 ### Изменено

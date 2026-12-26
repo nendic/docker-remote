@@ -25,10 +25,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Клонировать репозиторий
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Установить Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -69,7 +69,7 @@ jobs:
           cp "$deb_file" release-assets/docker-remote-linux-amd64.deb
 
       - name: Загрузить deb-пакет
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docker-remote-linux-amd64
           path: release-assets/docker-remote-linux-amd64.deb
@@ -81,10 +81,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Клонировать репозиторий
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Установить Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -113,7 +113,7 @@ jobs:
           cp "$exe_file" release-assets/docker-remote-windows-x64.exe
 
       - name: Загрузить установщик Windows
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docker-remote-windows-x64
           path: release-assets/docker-remote-windows-x64.exe
@@ -126,19 +126,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Скачать пакет Linux
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: docker-remote-linux-amd64
           path: release-assets
 
       - name: Скачать установщик Windows
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: docker-remote-windows-x64
           path: release-assets
 
       - name: Создать релиз GitHub
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             release-assets/docker-remote-linux-amd64.deb

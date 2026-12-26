@@ -819,7 +819,7 @@ dependencies = [
 
 [[package]]
 name = "docker-remote"
-version = "0.1.22"
+version = "0.1.23"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
