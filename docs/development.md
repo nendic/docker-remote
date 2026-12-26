@@ -54,7 +54,7 @@ landing/             продающая страница и SEO-файлы
 2. Выполните `npx tsc --noEmit`.
 3. Выполните `npm test` и тесты Rust.
 4. Соберите пакет командой `npm run tauri:build`.
-5. Отправьте изменения в репозиторий `https://github.com/nendic/docker-remoute`.
+5. Отправьте изменения в репозиторий `https://github.com/nendic/docker-remote`.
 6. После push откройте вкладку Actions и скачайте артефакты deb-пакета и установщика Windows из успешного запуска.
 7. Чтобы опубликовать пакеты для лендинга, создайте тег `v*` после согласования версии. Workflow релиза приложит `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`.
 

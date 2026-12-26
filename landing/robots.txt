@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://docker-remote.beltelecom.by/sitemap.xml
+Sitemap: https://nendic.github.io/docker-remote/landing/sitemap.xml

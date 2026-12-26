@@ -1,5 +1,5 @@
 {
-  "origin": "https://docker-remote.beltelecom.by",
+  "origin": "https://nendic.github.io/docker-remote/landing",
   "name": "Docker Remote",
-  "note": "Перед публикацией замените origin на реальный адрес сайта и обновите абсолютные ссылки в HTML, sitemap.xml, robots.txt и llms.txt."
+  "note": "Публичный адрес сайта. Если он изменится, обновите абсолютные ссылки в HTML, sitemap.xml, robots.txt и llms.txt."
 }

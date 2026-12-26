@@ -4,9 +4,9 @@ Desktop app for Ubuntu and Windows. It manages Docker containers on remote serve
 
 Настольное приложение для Ubuntu и Windows. Управляет Docker-контейнерами на удалённых серверах по SSH.
 
-Репозиторий: [github.com/nendic/docker-remoute](https://github.com/nendic/docker-remoute)
+Репозиторий: [github.com/nendic/docker-remote](https://github.com/nendic/docker-remote)
 
-Текущая версия: **0.1.21**.
+Текущая версия: **0.1.22**.
 
 ## Лендинг
 
@@ -19,6 +19,8 @@ npm run landing
 ```
 
 Откройте `http://127.0.0.1:4173/`. Английская версия: `http://127.0.0.1:4173/en/`.
+
+Публичная страница: [nendic.github.io/docker-remote/landing](https://nendic.github.io/docker-remote/landing/).
 
 На GitHub можно открыть исходники страницы, например [`landing/index.html`](landing/index.html). Отдельный публичный адрес сайта ещё не публиковался. Лендинг определяет систему посетителя и предлагает пакет из последнего релиза GitHub. Подробности — в [docs/landing.md](docs/landing.md).
 
@@ -65,8 +67,8 @@ npm run landing
 ## Быстрый старт
 
 ```bash
-git clone https://github.com/nendic/docker-remoute.git
-cd docker-remoute
+git clone https://github.com/nendic/docker-remote.git
+cd docker-remote
 bash scripts/setup-linux-deps.sh
 npm install
 npm run tauri:dev
@@ -87,12 +89,12 @@ npm run tauri dev
 
 После публикации релиза по тегу `v*` файлы доступны по постоянным ссылкам последнего релиза:
 
-- Ubuntu: [docker-remote-linux-amd64.deb](https://github.com/nendic/docker-remoute/releases/latest/download/docker-remote-linux-amd64.deb)
-- Windows: [docker-remote-windows-x64.exe](https://github.com/nendic/docker-remoute/releases/latest/download/docker-remote-windows-x64.exe)
+- Ubuntu: [docker-remote-linux-amd64.deb](https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-linux-amd64.deb)
+- Windows: [docker-remote-windows-x64.exe](https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-windows-x64.exe)
 
-Страница последнего релиза: [github.com/nendic/docker-remoute/releases/latest](https://github.com/nendic/docker-remoute/releases/latest)
+Страница последнего релиза: [github.com/nendic/docker-remote/releases/latest](https://github.com/nendic/docker-remote/releases/latest)
 
-Пока релиза нет, лендинг не выдаёт отсутствующий файл за готовый пакет и ведёт на страницу релизов и на [Actions](https://github.com/nendic/docker-remoute/actions).
+Пока релиза нет, лендинг не выдаёт отсутствующий файл за готовый пакет и ведёт на страницу релизов и на [Actions](https://github.com/nendic/docker-remote/actions).
 
 ## Сборка
 
@@ -111,14 +113,14 @@ bash scripts/setup-windows-cross.sh
 npm run tauri:build:windows
 ```
 
-GitHub Actions собирает проект после push в `main`, в pull request и по ручному запуску. Откройте [вкладку Actions](https://github.com/nendic/docker-remoute/actions), выберите нужный запуск и скачайте артефакты:
+GitHub Actions собирает проект после push в `main`, в pull request и по ручному запуску. Откройте [вкладку Actions](https://github.com/nendic/docker-remote/actions), выберите нужный запуск и скачайте артефакты:
 
 - `docker-remote-linux-deb` — deb-пакет для Ubuntu
 - `docker-remote-windows-nsis` — установщик Windows
 
 Артефакты доступны, пока GitHub хранит этот запуск.
 
-Релиз публикуется отдельно: создайте тег вида `v0.1.21` и отправьте его в репозиторий. Workflow релиза соберёт пакеты и приложит к релизу файлы с постоянными именами `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`. Условия распространения согласуйте до выдачи сборки.
+Релиз публикуется отдельно: создайте тег вида `v0.1.22` и отправьте его в репозиторий. Workflow релиза соберёт пакеты и приложит к релизу файлы с постоянными именами `docker-remote-linux-amd64.deb` и `docker-remote-windows-x64.exe`. Условия распространения согласуйте до выдачи сборки.
 
 ## Как начать работу
 

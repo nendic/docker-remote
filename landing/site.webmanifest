@@ -2,19 +2,19 @@
   "name": "Docker Remote",
   "short_name": "Docker Remote",
   "description": "Управление Docker на удалённых серверах по SSH. Manage Docker on remote servers over SSH.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "browser",
   "background_color": "#10151a",
   "theme_color": "#10151a",
   "lang": "ru",
   "icons": [
     {
-      "src": "/assets/icon-192.png",
+      "src": "assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/assets/icon-512.png",
+      "src": "assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

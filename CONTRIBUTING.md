@@ -12,4 +12,4 @@
 
 Лендинг проверяйте командой `npm run landing`. Боевые адреса серверов на страницу не выносите.
 
-Репозиторий: [github.com/nendic/docker-remoute](https://github.com/nendic/docker-remoute).
+Репозиторий: [github.com/nendic/docker-remote](https://github.com/nendic/docker-remote).

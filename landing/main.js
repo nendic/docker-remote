@@ -23,7 +23,7 @@ if (toggle && nav) {
   })
 }
 
-const GITHUB_REPO = 'nendic/docker-remoute'
+const GITHUB_REPO = 'nendic/docker-remote'
 const RELEASES_LATEST_URL = `https://github.com/${GITHUB_REPO}/releases/latest`
 const LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`
 const STABLE_ASSETS = {

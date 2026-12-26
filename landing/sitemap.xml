@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://docker-remote.beltelecom.by/</loc>
+    <loc>https://nendic.github.io/docker-remote/landing/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://docker-remote.beltelecom.by/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://docker-remote.beltelecom.by/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://docker-remote.beltelecom.by/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nendic.github.io/docker-remote/landing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nendic.github.io/docker-remote/landing/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nendic.github.io/docker-remote/landing/" />
   </url>
   <url>
-    <loc>https://docker-remote.beltelecom.by/en/</loc>
+    <loc>https://nendic.github.io/docker-remote/landing/en/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://docker-remote.beltelecom.by/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://docker-remote.beltelecom.by/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://docker-remote.beltelecom.by/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nendic.github.io/docker-remote/landing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nendic.github.io/docker-remote/landing/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nendic.github.io/docker-remote/landing/" />
   </url>
   <url>
-    <loc>https://docker-remote.beltelecom.by/privacy.html</loc>
+    <loc>https://nendic.github.io/docker-remote/landing/privacy.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://docker-remote.beltelecom.by/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://docker-remote.beltelecom.by/en/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://docker-remote.beltelecom.by/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nendic.github.io/docker-remote/landing/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nendic.github.io/docker-remote/landing/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nendic.github.io/docker-remote/landing/privacy.html" />
   </url>
   <url>
-    <loc>https://docker-remote.beltelecom.by/en/privacy.html</loc>
+    <loc>https://nendic.github.io/docker-remote/landing/en/privacy.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://docker-remote.beltelecom.by/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://docker-remote.beltelecom.by/en/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://docker-remote.beltelecom.by/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://nendic.github.io/docker-remote/landing/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nendic.github.io/docker-remote/landing/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nendic.github.io/docker-remote/landing/privacy.html" />
   </url>
 </urlset>

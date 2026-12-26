@@ -6,10 +6,10 @@ Docker Remote подключается системным клиентом OpenS
 
 ## Страницы
 
-- [Русская страница](https://docker-remote.beltelecom.by/): описание программы, возможности, безопасность и ответы
-- [English page](https://docker-remote.beltelecom.by/en/): product overview in English
-- [Конфиденциальность](https://docker-remote.beltelecom.by/privacy.html): где хранятся список серверов и пароли
-- [Privacy](https://docker-remote.beltelecom.by/en/privacy.html): where the server list and passwords are stored
+- [Русская страница](https://nendic.github.io/docker-remote/landing/): описание программы, возможности, безопасность и ответы
+- [English page](https://nendic.github.io/docker-remote/landing/en/): product overview in English
+- [Конфиденциальность](https://nendic.github.io/docker-remote/landing/privacy.html): где хранятся список серверов и пароли
+- [Privacy](https://nendic.github.io/docker-remote/landing/en/privacy.html): where the server list and passwords are stored
 
 ## Важно
 
@@ -17,6 +17,6 @@ Docker Remote подключается системным клиентом OpenS
 - Пароли хранятся на компьютере пользователя и не попадают в экспорт настроек
 - Удаление контейнеров и опасные команды требуют подтверждения
 - Скачивание: лендинг определяет систему и предлагает файл последнего релиза GitHub; другую систему можно выбрать на странице
-- Ubuntu: https://github.com/nendic/docker-remoute/releases/latest/download/docker-remote-linux-amd64.deb
-- Windows: https://github.com/nendic/docker-remoute/releases/latest/download/docker-remote-windows-x64.exe
-- Пока релиза нет, страница ведёт на https://github.com/nendic/docker-remoute/releases/latest
+- Ubuntu: https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-linux-amd64.deb
+- Windows: https://github.com/nendic/docker-remote/releases/latest/download/docker-remote-windows-x64.exe
+- Пока релиза нет, страница ведёт на https://github.com/nendic/docker-remote/releases/latest
