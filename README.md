@@ -6,7 +6,7 @@ Desktop app for Ubuntu and Windows. It manages Docker containers on remote serve
 
 Репозиторий: [github.com/nendic/docker-remoute](https://github.com/nendic/docker-remoute)
 
-Текущая версия: **0.1.19**.
+Текущая версия: **0.1.20**.
 
 ## Лендинг
 
@@ -98,7 +98,12 @@ bash scripts/setup-windows-cross.sh
 npm run tauri:build:windows
 ```
 
-Публичной ссылки на готовые пакеты нет. Условия распространения согласуйте до выдачи сборки.
+GitHub Actions собирает проект после push в `main`, в pull request и по ручному запуску. Откройте [вкладку Actions](https://github.com/nendic/docker-remoute/actions), выберите нужный запуск и скачайте артефакты:
+
+- `docker-remote-linux-deb` — deb-пакет для Ubuntu
+- `docker-remote-windows-nsis` — установщик Windows
+
+Артефакты доступны, пока GitHub хранит этот запуск. Автоматический релиз не публикуется. Условия распространения согласуйте до выдачи сборки.
 
 ## Как начать работу
 

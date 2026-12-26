@@ -55,6 +55,7 @@ landing/             продающая страница и SEO-файлы
 3. Выполните `npm test` и тесты Rust.
 4. Соберите пакет командой `npm run tauri:build`.
 5. Отправьте изменения в репозиторий `https://github.com/nendic/docker-remoute`.
+6. После push откройте вкладку Actions и скачайте артефакты deb-пакета и установщика Windows из успешного запуска.
 
 Версия приложения задаётся одновременно в `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` и `src-tauri/Cargo.lock`.
 

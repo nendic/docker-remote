@@ -1,6 +1,6 @@
 [package]
 name = "docker-remote"
-version = "0.1.19"
+version = "0.1.20"
 description = "Управление Docker-контейнерами на удалённых серверах по SSH"
 authors = ["Beltelecom"]
 edition = "2021"
