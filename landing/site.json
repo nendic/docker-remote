@@ -1,0 +1,5 @@
+{
+  "origin": "https://docker-remote.beltelecom.by",
+  "name": "Docker Remote",
+  "note": "Перед публикацией замените origin на реальный адрес сайта и обновите абсолютные ссылки в HTML, sitemap.xml, robots.txt и llms.txt."
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docker Remote — manage Docker on remote servers over SSH</title>
+    <meta name="description" content="Desktop app for Ubuntu and Windows. Connect over SSH and manage containers, logs, Compose, and server load without installing an agent." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Beltelecom" />
+    <meta name="theme-color" content="#10151a" />
+    <meta name="application-name" content="Docker Remote" />
+    <link rel="canonical" href="https://docker-remote.beltelecom.by/en/" />
+    <link rel="alternate" hreflang="ru" href="https://docker-remote.beltelecom.by/" />
+    <link rel="alternate" hreflang="en" href="https://docker-remote.beltelecom.by/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://docker-remote.beltelecom.by/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/NotoSerifDisplay-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/NotoSans-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Docker Remote" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:title" content="Docker Remote — remote Docker in one desktop window" />
+    <meta property="og:description" content="Manage containers on remote servers over SSH. Logs, terminal, Compose, and load without a server agent." />
+    <meta property="og:url" content="https://docker-remote.beltelecom.by/en/" />
+    <meta property="og:image" content="https://docker-remote.beltelecom.by/assets/og-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Docker Remote: remote Docker in one desktop window" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Docker Remote — remote Docker in one desktop window" />
+    <meta name="twitter:description" content="Desktop app for managing Docker on remote servers over SSH." />
+    <meta name="twitter:image" content="https://docker-remote.beltelecom.by/assets/og-en.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://docker-remote.beltelecom.by/#organization",
+            "name": "Beltelecom",
+            "url": "https://docker-remote.beltelecom.by/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://docker-remote.beltelecom.by/#website",
+            "name": "Docker Remote",
+            "url": "https://docker-remote.beltelecom.by/",
+            "inLanguage": ["ru", "en"],
+            "publisher": { "@id": "https://docker-remote.beltelecom.by/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://docker-remote.beltelecom.by/en/#software",
+            "name": "Docker Remote",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Ubuntu 24.04+, Windows 10/11",
+            "description": "Desktop app for managing Docker on remote servers over SSH.",
+            "url": "https://docker-remote.beltelecom.by/en/",
+            "image": "https://docker-remote.beltelecom.by/assets/og-en.png",
+            "inLanguage": "en",
+            "softwareVersion": "0.1.19",
+            "publisher": { "@id": "https://docker-remote.beltelecom.by/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do I need to install an agent on the server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Docker Remote uses the system SSH client and runs Docker commands on the remote server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are passwords stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Passwords stay on the user's computer, are encrypted, and are not written to the server list export."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which systems are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The client runs on Ubuntu 24.04 or newer and Windows 10/11. The server needs Docker and SSH access."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Docker run through sudo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The server card can enable sudo. The app runs sudo -n docker, so sudo for docker must work without a password."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="/en/">
+          <img src="/assets/icon.png" width="32" height="32" alt="" />
+          <span translate="no">Docker Remote</span>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" data-nav aria-label="Page sections">
+          <a href="#features">Features</a>
+          <a href="#security">Security</a>
+          <a href="#faq">FAQ</a>
+          <a href="/" hreflang="ru" lang="ru">Русский</a>
+          <a class="button" href="#get">Get the app</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="wrap hero">
+        <div>
+          <p class="kicker">Desktop console for Docker over SSH</p>
+          <h1>Remote Docker. One window.</h1>
+          <p class="lead">Docker Remote connects to a remote machine over SSH and shows containers, logs, a terminal, Compose, and load. The server does not need an agent or a separate web panel.</p>
+          <div class="hero-actions">
+            <a class="button" href="#get">Get the app</a>
+            <a class="button-secondary" href="#features">See features</a>
+          </div>
+        </div>
+
+        <aside class="console" aria-label="Docker Remote window example">
+          <div class="console-bar">
+            <span translate="no">Docker Remote</span>
+            <span>edge-api · Docker 27.1</span>
+          </div>
+          <div class="console-body">
+            <div class="host-list">
+              <div class="host-row active"><strong>edge-api</strong><span>connected</span></div>
+              <div class="host-row"><strong>billing-02</strong><span>prod group</span></div>
+              <div class="host-row"><strong>reports</strong><span>stage group</span></div>
+            </div>
+            <div class="console-main">
+              <div class="metric-row">
+                <div class="metric"><span>Containers</span><strong>6</strong></div>
+                <div class="metric"><span>CPU</span><strong>12.4%</strong></div>
+                <div class="metric"><span>Disk</span><strong>18 / 40 GiB</strong></div>
+              </div>
+              <div class="table-head"><span>Container</span><span>Status</span><span>CPU</span></div>
+              <div class="table-row"><span>api</span><span class="state">running</span><span>1.8%</span></div>
+              <div class="table-row"><span>worker</span><span class="state">running</span><span>4.1%</span></div>
+              <div class="table-row"><span>redis</span><span class="state">running</span><span>0.3%</span></div>
+              <div class="table-row"><span>cron</span><span class="state">running</span><span>0.1%</span></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="wrap proof" aria-label="Product summary">
+        <article>
+          <h2>SSH only</h2>
+          <p>The app calls the system OpenSSH client. The server does not need another daemon.</p>
+        </article>
+        <article>
+          <h2>No agent</h2>
+          <p>The remote machine needs Docker and a user who can run docker.</p>
+        </article>
+        <article>
+          <h2>Local passwords</h2>
+          <p>A saved password is encrypted on the computer and stays out of settings export.</p>
+        </article>
+        <article>
+          <h2>Ubuntu and Windows</h2>
+          <p>The window opens on the workstation. Containers stay on your servers.</p>
+        </article>
+      </section>
+
+      <section class="wrap section" id="features">
+        <div class="split">
+          <div>
+            <h2>What usually takes several SSH sessions</h2>
+            <p>The server list, container state, and logs stay in one window. You do not need a terminal, a log tab, and a separate disk command side by side.</p>
+          </div>
+          <dl class="spec">
+            <div>
+              <dt>Servers</dt>
+              <dd>Key or password, groups, ProxyJump, import from ~/.ssh/config, and a copied connection.</dd>
+            </div>
+            <div>
+              <dt>Containers</dt>
+              <dd>Search, filters, pause, health checks, bulk actions, and delete confirmation.</dd>
+            </div>
+            <div>
+              <dt>Logs and terminal</dt>
+              <dd>Log follow, search, ANSI colors, save to file, a command inside the container, and a server SSH shell.</dd>
+            </div>
+            <div>
+              <dt>Load</dt>
+              <dd>CPU against all cores, memory, network, disk space, and Docker disk layout.</dd>
+            </div>
+            <div>
+              <dt>Resources</dt>
+              <dd>Images, volumes, networks, and Compose: project logs, stop, restart, up, and down.</dd>
+            </div>
+            <div>
+              <dt>Summary</dt>
+              <dd>Across servers you can see how many containers are running, stopped, or have problems.</dd>
+            </div>
+            <div>
+              <dt>Interface</dt>
+              <dd>Light or dark theme and language: Russian or English. The settings stay on the computer.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="wrap section" id="start">
+        <h2>Three steps to the first server</h2>
+        <div class="steps">
+          <article class="step">
+            <span class="step-index">1</span>
+            <h3>Add a server</h3>
+            <p>Enter the address, user, and sign-in method. Hosts can come from the SSH config.</p>
+          </article>
+          <article class="step">
+            <span class="step-index">2</span>
+            <h3>Connect</h3>
+            <p>The app opens an SSH session and reads Docker state on the server.</p>
+          </article>
+          <article class="step">
+            <span class="step-index">3</span>
+            <h3>Manage containers</h3>
+            <p>Open logs, inspect load, or run a command inside a container.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section" id="security">
+        <div class="split">
+          <div>
+            <h2>Access stays with you</h2>
+            <p>Docker Remote does not replace server network protection. It helps you work carefully with SSH access you already have.</p>
+          </div>
+          <dl class="spec">
+            <div>
+              <dt>Secrets</dt>
+              <dd>A password or passphrase can be saved for 1 to 90 days. On Unix, settings files use mode 0600.</dd>
+            </div>
+            <div>
+              <dt>Commands</dt>
+              <dd>Container identifiers are checked before a command runs. Delete and compose down ask for confirmation.</dd>
+            </div>
+            <div>
+              <dt>Journal</dt>
+              <dd>Actions are stored locally. The journal keeps the latest 500 entries.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="wrap section" id="get">
+        <h2>How to get the app</h2>
+        <p class="lead">This page has no public download button. A build is handed out after distribution terms are agreed: a deb package for Ubuntu, or an installer for Windows.</p>
+        <div class="install-grid">
+          <article class="install-card">
+            <h3>Computer</h3>
+            <p>Ubuntu 24.04 or newer, or Windows 10/11. The system OpenSSH client is required.</p>
+          </article>
+          <article class="install-card">
+            <h3>Server</h3>
+            <p>Docker and SSH. The user must run docker or sudo -n docker. If sudo is required, it must work without a password.</p>
+          </article>
+          <article class="install-card">
+            <h3>Package</h3>
+            <p>Ubuntu gets a deb package, Windows gets an installer. Agree distribution terms before handing out a build. The project is internal; no public license was published.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section" id="faq">
+        <h2>Questions before install</h2>
+        <div class="faq">
+          <details>
+            <summary>Do I need to install an agent on the server?</summary>
+            <p>No. Docker Remote uses the system SSH client and runs Docker commands on the remote server.</p>
+          </details>
+          <details>
+            <summary>Where are passwords stored?</summary>
+            <p>Passwords stay on the user's computer, are encrypted, and are not written to the server list export.</p>
+          </details>
+          <details>
+            <summary>Which systems are supported?</summary>
+            <p>The client runs on Ubuntu 24.04 or newer and Windows 10/11. The server needs Docker and SSH access.</p>
+          </details>
+          <details>
+            <summary>Can Docker run through sudo?</summary>
+            <p>Yes. The server card can enable sudo. The app runs sudo -n docker, so sudo for docker must work without a password.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap cta-band">
+        <h2>Build the workstation around SSH, not around a pile of terminals</h2>
+        <p class="lead">Add a server, open a container, and read logs next to load.</p>
+        <div class="hero-actions">
+          <a class="button" href="#get">Get the app</a>
+          <a class="button-secondary" href="/en/privacy.html">How data is stored</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span translate="no">Docker Remote</span>
+        <a href="/en/privacy.html">Privacy</a>
+        <a href="/" hreflang="ru" lang="ru">Русский</a>
+      </div>
+    </footer>
+    <script src="/main.js" defer></script>
+  </body>
+</html>

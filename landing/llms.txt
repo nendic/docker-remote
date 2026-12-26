@@ -1,0 +1,18 @@
+# Docker Remote
+
+> Настольная программа для Ubuntu и Windows. Управляет Docker на удалённых серверах по SSH без агента на сервере.
+
+Docker Remote подключается системным клиентом OpenSSH. В одном окне доступны контейнеры, логи, терминал контейнера, SSH-терминал сервера, образы, тома, сети, Compose, нагрузка CPU, памяти, сети и диска.
+
+## Страницы
+
+- [Русская страница](https://docker-remote.beltelecom.by/): описание программы, возможности, безопасность и ответы
+- [English page](https://docker-remote.beltelecom.by/en/): product overview in English
+- [Конфиденциальность](https://docker-remote.beltelecom.by/privacy.html): где хранятся список серверов и пароли
+- [Privacy](https://docker-remote.beltelecom.by/en/privacy.html): where the server list and passwords are stored
+
+## Важно
+
+- На сервере нужны Docker и SSH-доступ
+- Пароли хранятся на компьютере пользователя и не попадают в экспорт настроек
+- Удаление контейнеров и опасные команды требуют подтверждения

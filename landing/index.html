@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docker Remote — управление Docker на удалённых серверах по SSH</title>
+    <meta name="description" content="Настольная программа для Ubuntu и Windows. Подключайтесь к серверу по SSH и управляйте контейнерами, логами, Compose и нагрузкой без агента на сервере." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Beltelecom" />
+    <meta name="theme-color" content="#10151a" />
+    <meta name="application-name" content="Docker Remote" />
+    <link rel="canonical" href="https://docker-remote.beltelecom.by/" />
+    <link rel="alternate" hreflang="ru" href="https://docker-remote.beltelecom.by/" />
+    <link rel="alternate" hreflang="en" href="https://docker-remote.beltelecom.by/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://docker-remote.beltelecom.by/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/NotoSerifDisplay-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/NotoSans-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Docker Remote" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Docker Remote — Docker на сервере в одном окне" />
+    <meta property="og:description" content="Управляйте контейнерами на удалённых серверах по SSH. Логи, терминал, Compose и нагрузка без агента на сервере." />
+    <meta property="og:url" content="https://docker-remote.beltelecom.by/" />
+    <meta property="og:image" content="https://docker-remote.beltelecom.by/assets/og-ru.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Docker Remote: Docker на сервере в одном окне" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Docker Remote — Docker на сервере в одном окне" />
+    <meta name="twitter:description" content="Настольная программа для управления Docker на удалённых серверах по SSH." />
+    <meta name="twitter:image" content="https://docker-remote.beltelecom.by/assets/og-ru.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://docker-remote.beltelecom.by/#organization",
+            "name": "Beltelecom",
+            "url": "https://docker-remote.beltelecom.by/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://docker-remote.beltelecom.by/#website",
+            "name": "Docker Remote",
+            "url": "https://docker-remote.beltelecom.by/",
+            "inLanguage": ["ru", "en"],
+            "publisher": { "@id": "https://docker-remote.beltelecom.by/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://docker-remote.beltelecom.by/#software",
+            "name": "Docker Remote",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Ubuntu 24.04+, Windows 10/11",
+            "description": "Настольная программа для управления Docker на удалённых серверах по SSH.",
+            "url": "https://docker-remote.beltelecom.by/",
+            "image": "https://docker-remote.beltelecom.by/assets/og-ru.png",
+            "inLanguage": "ru",
+            "softwareVersion": "0.1.19",
+            "publisher": { "@id": "https://docker-remote.beltelecom.by/#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Нужно ли ставить агент на сервер?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Нет. Docker Remote вызывает системный SSH и выполняет команды Docker на удалённом сервере."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Где хранятся пароли?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Пароли остаются на компьютере пользователя, шифруются и не попадают в экспорт списка серверов."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "На каких системах работает программа?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Клиент рассчитан на Ubuntu 24.04 или новее и Windows 10/11. На сервере нужны Docker и SSH-доступ."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Можно ли управлять Docker через sudo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Да. В карточке сервера можно включить sudo. Программа вызывает sudo -n docker, поэтому sudo для docker должен работать без пароля."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Перейти к содержанию</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="/">
+          <img src="/assets/icon.png" width="32" height="32" alt="" />
+          <span translate="no">Docker Remote</span>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Меню</button>
+        <nav class="nav" id="site-nav" data-nav aria-label="Разделы страницы">
+          <a href="#features">Возможности</a>
+          <a href="#security">Безопасность</a>
+          <a href="#faq">Вопросы</a>
+          <a href="/en/" hreflang="en" lang="en">English</a>
+          <a class="button" href="#get">Получить программу</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="wrap hero">
+        <div>
+          <p class="kicker">Настольная консоль для Docker по SSH</p>
+          <h1>Docker на сервере. В одном окне.</h1>
+          <p class="lead">Docker Remote подключается к удалённой машине по SSH и показывает контейнеры, логи, терминал, Compose и нагрузку. На сервер не нужно ставить агент и открывать отдельную веб-панель.</p>
+          <div class="hero-actions">
+            <a class="button" href="#get">Получить программу</a>
+            <a class="button-secondary" href="#features">Смотреть возможности</a>
+          </div>
+        </div>
+
+        <aside class="console" aria-label="Пример окна Docker Remote">
+          <div class="console-bar">
+            <span translate="no">Docker Remote</span>
+            <span>edge-api · Docker 27.1</span>
+          </div>
+          <div class="console-body">
+            <div class="host-list">
+              <div class="host-row active"><strong>edge-api</strong><span>подключён</span></div>
+              <div class="host-row"><strong>billing-02</strong><span>группа prod</span></div>
+              <div class="host-row"><strong>reports</strong><span>группа stage</span></div>
+            </div>
+            <div class="console-main">
+              <div class="metric-row">
+                <div class="metric"><span>Контейнеры</span><strong>6</strong></div>
+                <div class="metric"><span>CPU</span><strong>12.4%</strong></div>
+                <div class="metric"><span>Диск</span><strong>18 / 40 ГиБ</strong></div>
+              </div>
+              <div class="table-head"><span>Контейнер</span><span>Статус</span><span>CPU</span></div>
+              <div class="table-row"><span>api</span><span class="state">работает</span><span>1.8%</span></div>
+              <div class="table-row"><span>worker</span><span class="state">работает</span><span>4.1%</span></div>
+              <div class="table-row"><span>redis</span><span class="state">работает</span><span>0.3%</span></div>
+              <div class="table-row"><span>cron</span><span class="state">работает</span><span>0.1%</span></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="wrap proof" aria-label="Коротко о программе">
+        <article>
+          <h2>Только SSH</h2>
+          <p>Программа вызывает системный клиент OpenSSH. Отдельный демон на сервере не нужен.</p>
+        </article>
+        <article>
+          <h2>Без агента</h2>
+          <p>На удалённой машине достаточно Docker и пользователя, который может выполнять docker.</p>
+        </article>
+        <article>
+          <h2>Пароли локально</h2>
+          <p>Сохранённый пароль шифруется на компьютере и не попадает в экспорт настроек.</p>
+        </article>
+        <article>
+          <h2>Ubuntu и Windows</h2>
+          <p>Окно открывается на рабочей станции, а контейнеры остаются на ваших серверах.</p>
+        </article>
+      </section>
+
+      <section class="wrap section" id="features">
+        <div class="split">
+          <div>
+            <h2>Всё, что обычно собирают из SSH-сессий</h2>
+            <p>Список серверов, состояние контейнеров и журналы остаются в одном окне. Не нужно держать рядом терминал, вкладку логов и отдельную команду для диска.</p>
+          </div>
+          <dl class="spec">
+            <div>
+              <dt>Серверы</dt>
+              <dd>Ключ или пароль, группы, ProxyJump, импорт из ~/.ssh/config и копия подключения.</dd>
+            </div>
+            <div>
+              <dt>Контейнеры</dt>
+              <dd>Поиск, фильтры, пауза, healthcheck, массовые действия и подтверждение удаления.</dd>
+            </div>
+            <div>
+              <dt>Логи и терминал</dt>
+              <dd>Поток логов, поиск, ANSI-цвета, сохранение в файл, команда внутри контейнера и SSH-оболочка сервера.</dd>
+            </div>
+            <div>
+              <dt>Нагрузка</dt>
+              <dd>CPU относительно всех ядер, память, сеть, место на диске и раскладка Docker.</dd>
+            </div>
+            <div>
+              <dt>Ресурсы</dt>
+              <dd>Образы, тома, сети и Compose: логи проекта, stop, restart, up и down.</dd>
+            </div>
+            <div>
+              <dt>Сводка</dt>
+              <dd>По всем серверам видно, сколько контейнеров запущено, остановлено и с проблемами.</dd>
+            </div>
+            <div>
+              <dt>Интерфейс</dt>
+              <dd>Светлая или тёмная тема и язык: русский или английский. Настройки остаются на компьютере.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="wrap section" id="start">
+        <h2>Три шага до первого сервера</h2>
+        <div class="steps">
+          <article class="step">
+            <span class="step-index">1</span>
+            <h3>Добавьте сервер</h3>
+            <p>Укажите адрес, пользователя и способ входа. Хосты можно взять из SSH-конфига.</p>
+          </article>
+          <article class="step">
+            <span class="step-index">2</span>
+            <h3>Подключитесь</h3>
+            <p>Программа откроет SSH-сессию и прочитает состояние Docker на сервере.</p>
+          </article>
+          <article class="step">
+            <span class="step-index">3</span>
+            <h3>Управляйте контейнерами</h3>
+            <p>Откройте логи, посмотрите нагрузку или выполните команду внутри контейнера.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section" id="security">
+        <div class="split">
+          <div>
+            <h2>Доступ остаётся у вас</h2>
+            <p>Docker Remote не подменяет сетевую защиту сервера. Он помогает работать аккуратнее с уже выданным SSH-доступом.</p>
+          </div>
+          <dl class="spec">
+            <div>
+              <dt>Секреты</dt>
+              <dd>Пароль и passphrase можно сохранить на срок от 1 до 90 дней. Файлы настроек на Unix получают права 0600.</dd>
+            </div>
+            <div>
+              <dt>Команды</dt>
+              <dd>Идентификаторы контейнеров проверяются до выполнения. Удаление и compose down требуют подтверждения.</dd>
+            </div>
+            <div>
+              <dt>Журнал</dt>
+              <dd>Действия пишутся локально. В журнале хранятся последние 500 записей.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="wrap section" id="get">
+        <h2>Как получить программу</h2>
+        <p class="lead">Публичной кнопки скачивания на этой странице нет. Сборку выдают после согласования условий распространения: для Ubuntu — пакет deb, для Windows — установщик.</p>
+        <div class="install-grid">
+          <article class="install-card">
+            <h3>Компьютер</h3>
+            <p>Ubuntu 24.04 или новее, либо Windows 10/11. Нужен системный клиент OpenSSH.</p>
+          </article>
+          <article class="install-card">
+            <h3>Сервер</h3>
+            <p>Docker и SSH. Пользователь выполняет docker или sudo -n docker. Если нужен sudo, он должен работать без пароля.</p>
+          </article>
+          <article class="install-card">
+            <h3>Пакет</h3>
+            <p>Для Ubuntu собирается deb, для Windows — установщик. Перед выдачей пакета согласуйте условия распространения: проект внутренний, открытая лицензия не публиковалась.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section" id="faq">
+        <h2>Вопросы перед установкой</h2>
+        <div class="faq">
+          <details>
+            <summary>Нужно ли ставить агент на сервер?</summary>
+            <p>Нет. Docker Remote вызывает системный SSH и выполняет команды Docker на удалённом сервере.</p>
+          </details>
+          <details>
+            <summary>Где хранятся пароли?</summary>
+            <p>Пароли остаются на компьютере пользователя, шифруются и не попадают в экспорт списка серверов.</p>
+          </details>
+          <details>
+            <summary>На каких системах работает программа?</summary>
+            <p>Клиент рассчитан на Ubuntu 24.04 или новее и Windows 10/11. На сервере нужны Docker и SSH-доступ.</p>
+          </details>
+          <details>
+            <summary>Можно ли управлять Docker через sudo?</summary>
+            <p>Да. В карточке сервера можно включить sudo. Программа вызывает sudo -n docker, поэтому sudo для docker должен работать без пароля.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap cta-band">
+        <h2>Соберите рабочее место вокруг SSH, а не вокруг десятка терминалов</h2>
+        <p class="lead">Добавьте сервер, откройте контейнер и смотрите логи рядом с нагрузкой.</p>
+        <div class="hero-actions">
+          <a class="button" href="#get">Получить программу</a>
+          <a class="button-secondary" href="/privacy.html">Как хранятся данные</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span translate="no">Docker Remote</span>
+        <a href="/privacy.html">Конфиденциальность</a>
+        <a href="/en/" hreflang="en" lang="en">English</a>
+      </div>
+    </footer>
+    <script src="/main.js" defer></script>
+  </body>
+</html>
